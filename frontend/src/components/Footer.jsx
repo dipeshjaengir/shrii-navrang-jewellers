@@ -1,178 +1,155 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Sparkles, Send, ShieldCheck } from 'lucide-react';
-import { API_URL } from '../config';
+import { MapPin, Phone, Clock, ShieldCheck, MessageCircle } from 'lucide-react';
+import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 
 const Footer = () => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-  const [ratesConfig, setRatesConfig] = useState({
-    businessEmail: 'info@Shrinavrang.com'
-  });
-
-  useEffect(() => {
-    const fetchConfig = async () => {
-      try {
-        const res = await fetch(`${API_URL}/rates`);
-        if (res.ok) {
-          const data = await res.json();
-          setRatesConfig(data);
-        }
-      } catch (err) {
-        console.error('Error fetching config in footer:', err);
-      }
-    };
-    fetchConfig();
-  }, []);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setEmail('');
-      setTimeout(() => setSubscribed(false), 5000);
-    }
-  };
-
   return (
-    <footer style={{
-      backgroundColor: 'var(--black)',
-      color: '#b5b5b5',
-      fontFamily: 'var(--font-body)',
-      borderTop: '2px solid var(--gold)',
-      padding: '80px 0 30px 0',
-      fontSize: '0.85rem'
-    }}>
-      <div className="container" style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-        gap: '40px',
-        marginBottom: '60px'
-      }}>
-        {/* Legacy Narrative */}
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-            <img 
-              src="/logo.png" 
-              alt="Shri Navrang Jewellers Logo" 
+    <footer
+      style={{
+        background: 'linear-gradient(135deg, var(--surface-cream) 0%, var(--surface-lavender) 52%, var(--surface-silver) 100%)',
+        color: 'var(--ink-muted)',
+        borderTop: '1px solid var(--gold-line)',
+        padding: '64px 0 28px',
+        fontSize: '0.84rem',
+      }}
+    >
+      <div className="container">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '36px',
+            marginBottom: '44px',
+          }}
+        >
+          {/* Brand */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+              <img src="/logo.png" alt={SHOWROOM.name} style={{ height: 46, width: 'auto' }} />
+              <div>
+                <h4 style={{ fontSize: '1.3rem', color: 'var(--ink)', lineHeight: 1.05 }}>
+                  {SHOWROOM.name}
+                </h4>
+                <span style={{ fontSize: '0.56rem', color: 'var(--gold-deep)', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700 }}>
+                  {SHOWROOM.tagline}
+                </span>
+              </div>
+            </div>
+            <p style={{ fontSize: '0.8rem', marginBottom: 14 }}>
+              Since {SHOWROOM.established} • {SHOWROOM.managedBy}
+            </p>
+            <div
               style={{
-                height: '45px',
-                width: 'auto',
-                objectFit: 'contain',
-                mixBlendMode: 'screen',
-                filter: 'invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.2)',
-                display: 'block'
-              }} 
-            />
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <h4 style={{ fontFamily: 'var(--font-title)', color: '#ffffff', fontSize: '1.2rem', fontWeight: 600, lineHeight: '1.2' }}>
-                Shri Navrang Jewellers
-              </h4>
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '1.5px', textTransform: 'uppercase', marginTop: '2px' }}>
-                Purity • Trust • Perfection
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                background: 'rgba(255,255,255,0.75)',
+                border: '1px solid var(--gold-line)',
+                padding: '6px 12px',
+                borderRadius: 999,
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                color: 'var(--gold-deep)',
+              }}
+            >
+              <ShieldCheck size={14} /> BIS 916 Hallmarked
+            </div>
+          </div>
+
+          {/* Links */}
+          <div>
+            <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
+              Explore
+            </h4>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {[
+                { to: '/', label: 'Home' },
+                { to: '/collections', label: 'Collections' },
+                { to: '/about', label: 'About Us' },
+                { to: '/contact', label: 'Contact Us' },
+                { to: '/faq', label: 'FAQ' },
+                { to: '/privacy', label: 'Privacy Policy' },
+              ].map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--gold-deep)'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--ink-muted)'; }}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Owners */}
+          <div>
+            <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
+              Direct Contact
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {SHOWROOM.owners.map((owner) => (
+                <div key={owner.phoneRaw}>
+                  <div style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '0.82rem' }}>{owner.name}</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4 }}>
+                    <a href={`tel:${owner.phoneRaw}`} style={{ color: 'var(--gold-deep)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.78rem' }}>
+                      <Phone size={13} /> {owner.phoneDisplay}
+                    </a>
+                    <a
+                      href={getWhatsAppUrl(`Hello ${owner.name}, I would like to enquire about Shri Navrang Jewellers.`, owner.whatsappRaw)}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: 'var(--whatsapp-dark)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.74rem' }}
+                    >
+                      <MessageCircle size={13} /> WhatsApp
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Location */}
+          <div>
+            <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
+              Visit Showroom
+            </h4>
+            <div style={{ display: 'flex', gap: 9, marginBottom: 12, alignItems: 'flex-start', fontSize: '0.8rem' }}>
+              <MapPin size={16} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{SHOWROOM.address}</span>
+            </div>
+            <div style={{ display: 'flex', gap: 9, marginBottom: 16, alignItems: 'flex-start', fontSize: '0.8rem' }}>
+              <Clock size={15} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>
+                {SHOWROOM.hours.days}: {SHOWROOM.hours.time}
+                <br />
+                ({SHOWROOM.hours.closedNote})
               </span>
             </div>
-          </div>
-          <p style={{ lineHeight: '1.8', marginBottom: '20px' }}>
-            Celebrating generations of timeless legacy, masterly craftsmanship, and purity. Our jewelry items are handcrafted with absolute devotion by Indian artisans.
-          </p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--gold)', fontWeight: 600 }}>
-            <ShieldCheck size={16} />
-            <span>100% BIS Hallmarked Purity Guaranteed</span>
+            <a href={SHOWROOM.mapsDirectionsUrl} target="_blank" rel="noreferrer" className="btn btn-silver btn-sm">
+              Google Maps
+            </a>
           </div>
         </div>
 
-        {/* Quick links */}
-        <div>
-          <h4 style={{ color: '#ffffff', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.9rem', marginBottom: '24px', fontWeight: 600, borderBottom: '1px solid #222', paddingBottom: '10px' }}>
-            Useful Links
-          </h4>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <li><Link to="/shop" style={{ transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = '#fff'} onMouseLeave={(e) => e.target.style.color = '#b5b5b5'}>Browse Collections</Link></li>
-            <li><Link to="/about" style={{ transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = '#fff'} onMouseLeave={(e) => e.target.style.color = '#b5b5b5'}>Our Heritage Story</Link></li>
-            <li><Link to="/faq" style={{ transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = '#fff'} onMouseLeave={(e) => e.target.style.color = '#b5b5b5'}>Frequently Asked Questions</Link></li>
-            <li><Link to="/privacy-policy" style={{ transition: 'color 0.2s' }} onMouseEnter={(e) => e.target.style.color = '#fff'} onMouseLeave={(e) => e.target.style.color = '#b5b5b5'}>Privacy Policy</Link></li>
-          </ul>
+        <div
+          style={{
+            borderTop: '1px solid rgba(36,33,30,0.08)',
+            paddingTop: 20,
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: 10,
+            fontSize: '0.74rem',
+            color: 'var(--ink-soft)',
+          }}
+        >
+          <span>© {new Date().getFullYear()} {SHOWROOM.name}</span>
+          <span>Jhunjhunu, Rajasthan • Since {SHOWROOM.established}</span>
         </div>
-
-        {/* Contact Info */}
-        <div>
-          <h4 style={{ color: '#ffffff', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.9rem', marginBottom: '24px', fontWeight: 600, borderBottom: '1px solid #222', paddingBottom: '10px' }}>
-            Our Showrooms
-          </h4>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <MapPin size={18} color="var(--gold)" style={{ shrink: 0, marginTop: '2px' }} />
-              <span>BR Tower, Near Sonu Monu Complex, Jhunjhunu, Rajasthan - 333001</span>
-            </li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Phone size={16} color="var(--gold)" />
-              <span>+91 80941 50075, +91 70142 22896</span>
-            </li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Mail size={16} color="var(--gold)" />
-              <span>{ratesConfig.businessEmail}</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* Newsletter subscription */}
-        <div>
-          <h4 style={{ color: '#ffffff', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.9rem', marginBottom: '24px', fontWeight: 600, borderBottom: '1px solid #222', paddingBottom: '10px' }}>
-            Join the Navrang Circle
-          </h4>
-          <p style={{ marginBottom: '20px', lineHeight: '1.6' }}>
-            Subscribe to receive exclusive access to collection launches, heritage events, and private previews.
-          </p>
-
-          {subscribed ? (
-            <div style={{ color: 'var(--gold)', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 600, animation: 'fadeIn 0.3s' }}>
-              <Sparkles size={16} />
-              <span>Welcome to the circle! Check your email.</span>
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} style={{ display: 'flex', overflow: 'hidden', borderRadius: '4px', border: '1px solid var(--charcoal-light)' }}>
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                style={{
-                  padding: '12px 14px',
-                  backgroundColor: '#1a1a1a',
-                  border: 'none',
-                  outline: 'none',
-                  color: '#ffffff',
-                  width: '100%',
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '0.8rem'
-                }}
-              />
-              <button 
-                type="submit" 
-                style={{
-                  backgroundColor: 'var(--gold)',
-                  color: 'var(--black)',
-                  border: 'none',
-                  padding: '0 18px',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  transition: 'background-color 0.2s'
-                }}
-                onMouseEnter={(e) => e.target.style.backgroundColor = 'var(--gold-light)'}
-                onMouseLeave={(e) => e.target.style.backgroundColor = 'var(--gold)'}
-              >
-                <Send size={16} />
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
-
-      <div className="container" style={{ borderTop: '1px solid #1c1c1c', paddingTop: '30px', textAlign: 'center', fontSize: '0.75rem', color: '#666' }}>
-        <p>© {new Date().getFullYear()} Shri Navrang Jewellers. All Rights Reserved. Crafted with absolute devotion.</p>
       </div>
     </footer>
   );

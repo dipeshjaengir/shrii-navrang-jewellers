@@ -1,213 +1,296 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, Star, ChevronLeft, ChevronRight, ArrowRight, ShieldCheck, Heart, Award } from 'lucide-react';
-import { API_URL } from '../config';
-import ProductCard from '../components/ProductCard';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Coins,
+  Phone,
+  MessageCircle,
+  MapPin,
+  ArrowRight,
+  Clock,
+  ShieldCheck,
+  Award,
+  HeartHandshake,
+  Gem,
+} from 'lucide-react';
+import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
+import HeroShowcase from '../components/HeroShowcase';
+import PhotoSlot from '../components/PhotoSlot';
 
-const Home = ({ onShowToast }) => {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const navigate = useNavigate();
+const FEATURED_COLLECTIONS = [
+  {
+    id: 'gold',
+    title: 'Gold Jewellery',
+    hint: 'public/images/featured-gold.jpg',
+    tone: 'gold',
+    to: '/collections?material=Gold',
+    isMain: true,
+  },
+  {
+    id: 'bridal',
+    title: 'Bridal Jewellery',
+    hint: 'public/images/featured-bridal.jpg',
+    tone: 'blush',
+    to: '/collections?category=Bridal%20Collection',
+  },
+  {
+    id: 'silver',
+    title: 'Silver Jewellery',
+    hint: 'public/images/featured-silver.jpg',
+    tone: 'silver',
+    to: '/collections?material=Silver',
+  },
+];
 
-  const heroSlides = [
-    {
-      title: "The Royal Bridal Heritage Collection",
-      subtitle: "Unveiling masterpiece Polki and Kundan chokers handcrafted for your unforgettable moments.",
-      btnText: "Explore Bridal Couture",
-      image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&q=80&w=1200",
-      link: "/shop?category=Bridal Collection"
-    },
-    {
-      title: "Timeless Diamond Solitaires",
-      subtitle: "Experience absolute brilliance and modern luxury with our curated certified diamond rings and studs.",
-      btnText: "Browse Diamonds",
-      image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=1200",
-      link: "/shop?material=Diamond"
-    },
-    {
-      title: "BIS 22K Antique Gold Artifacts",
-      subtitle: "Discover temple and filigree gold neckpieces celebrating Indian devotion, legacy, and pure artistry.",
-      btnText: "Shop Gold Creations",
-      image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1200",
-      link: "/shop?material=Gold"
-    }
-  ];
+const CATEGORY_TILES = [
+  { name: 'Gold Jewellery', hint: 'public/images/cat-gold.jpg', tone: 'gold', to: '/collections?material=Gold' },
+  { name: 'Silver Jewellery', hint: 'public/images/cat-silver.jpg', tone: 'silver', to: '/collections?material=Silver' },
+  { name: 'Bridal Jewellery', hint: 'public/images/cat-bridal.jpg', tone: 'blush', to: '/collections?category=Bridal%20Collection' },
+  { name: 'Earrings', hint: 'public/images/cat-earrings.jpg', tone: 'sage', to: '/collections?category=Earrings' },
+  { name: 'Necklaces', hint: 'public/images/cat-necklaces.jpg', tone: 'lavender', to: '/collections?category=Gold%20Jewellery' },
+  { name: 'Finger Rings', hint: 'public/images/cat-rings.jpg', tone: 'gold', to: '/collections?category=Rings' },
+  { name: 'Bangles', hint: 'public/images/cat-bangles.jpg', tone: 'sage', to: '/collections?category=Gold%20Jewellery' },
+  { name: 'Pendants', hint: 'public/images/cat-pendants.jpg', tone: 'lavender', to: '/collections?material=Gold' },
+];
 
-  // Fetch best sellers and featured products
-  useEffect(() => {
-    const fetchFeatured = async () => {
-      try {
-        const res = await fetch(`${API_URL}/products`);
-        if (res.ok) {
-          const data = await res.json();
-          setProducts(data.slice(0, 4)); // Get first 4 products for featured section
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchFeatured();
-  }, []);
+const WHY_CHOOSE_US = [
+  { icon: ShieldCheck, title: 'BIS 916 Hallmarked', text: 'Verified purity on gold.', bg: 'var(--surface-sage)', color: 'var(--sage-ink)' },
+  { icon: Gem, title: '925 Sterling Silver', text: 'Classic silver craftsmanship.', bg: 'var(--surface-silver)', color: 'var(--silver-deep)' },
+  { icon: Award, title: 'Since 1921', text: 'Trusted across generations.', bg: 'var(--gold-tint)', color: 'var(--gold-deep)' },
+  { icon: HeartHandshake, title: 'Direct Guidance', text: 'Personal family assistance.', bg: 'var(--surface-lavender)', color: 'var(--lavender-ink)' },
+];
 
-  // Slide Interval Timer
-  useEffect(() => {
-    const slideTimer = setInterval(() => {
-      setActiveSlide((prev) => (prev === heroSlides.length - 1 ? 0 : prev + 1));
-    }, 6000);
-    return () => clearInterval(slideTimer);
-  }, [heroSlides.length]);
-
-  const handlePrevSlide = () => {
-    setActiveSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
-  };
-
-  const handleNextSlide = () => {
-    setActiveSlide((prev) => (prev === heroSlides.length - 1 ? 0 : prev + 1));
-  };
-
-  const categories = [
-    { name: "Gold Jewellery", image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=300", filter: "material=Gold" },
-    { name: "Diamond Solitaires", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=300", filter: "material=Diamond" },
-    { name: "Bridal Couture", image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&q=80&w=300", filter: "category=Bridal Collection" },
-    { name: "Men's Collection", image: "https://images.unsplash.com/photo-1615655404740-8f030d678890?auto=format&fit=crop&q=80&w=300", filter: "gender=Men" },
-    { name: "Silver Elegance", image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=300", filter: "material=Silver" }
-  ];
+const Home = ({ rates }) => {
+  const currentRates = rates || SHOWROOM.defaultRates;
 
   return (
-    <div style={{ fontFamily: 'var(--font-body)' }}>
-      {/* 1. Hero Carousel Banner */}
-      <div style={{ position: 'relative', height: '600px', width: '100%', overflow: 'hidden', backgroundColor: 'var(--black)' }}>
-        {heroSlides.map((slide, idx) => (
-          <div 
-            key={idx}
+    <div>
+      {/* 1. Approved Hero Carousel (Untouched) */}
+      <HeroShowcase />
+
+      {/* 2. Compact Today's Rates Strip */}
+      <section className="bg-silver" style={{ padding: '15px 0', borderBottom: '1px solid var(--silver-line)' }}>
+        <div
+          className="container"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 14,
+          }}
+        >
+          <span
             style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              backgroundImage: `linear-gradient(to right, rgba(17, 17, 17, 0.9) 30%, rgba(17, 17, 17, 0.4) 100%), url(${slide.image})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              opacity: idx === activeSlide ? 1 : 0,
-              transition: 'opacity 1s cubic-bezier(0.25, 0.8, 0.25, 1)',
-              zIndex: idx === activeSlide ? 1 : 0,
-              padding: '0 80px'
+              gap: 7,
+              fontSize: '0.68rem',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: 'var(--gold-deep)',
             }}
           >
-            <div className="container" style={{ maxWidth: '800px', margin: 0, animation: idx === activeSlide ? 'slideUp 1s ease-out forwards' : 'none' }}>
-              <div style={{ display: 'inline-flex', padding: '6px 12px', backgroundColor: 'rgba(212,175,55,0.15)', border: '1px solid var(--gold)', borderRadius: '4px', gap: '8px', alignItems: 'center', marginBottom: '20px' }}>
-                <Sparkles size={14} color="var(--gold)" />
-                <span style={{ fontSize: '0.7rem', color: 'var(--gold)', letterSpacing: '2px', fontWeight: 600, textTransform: 'uppercase' }}>Legacy of Purity</span>
-              </div>
-              <h1 style={{
-                fontFamily: 'var(--font-title)',
-                color: '#ffffff',
-                fontSize: '3.5rem',
-                lineHeight: '1.2',
-                marginBottom: '20px',
-                fontWeight: 700
-              }}>
-                {slide.title}
-              </h1>
-              <p style={{
-                color: '#cccccc',
-                fontSize: '1.1rem',
-                lineHeight: '1.6',
-                marginBottom: '35px',
-                fontWeight: 300,
-                maxWidth: '600px'
-              }}>
-                {slide.subtitle}
-              </p>
-              <button onClick={() => navigate(slide.link)} className="btn-gold">
-                {slide.btnText}
-                <ArrowRight size={18} />
-              </button>
-            </div>
-          </div>
-        ))}
+            <Coins size={15} /> Today&apos;s Rates
+          </span>
 
-        {/* Carousel Controls */}
-        <button onClick={handlePrevSlide} style={{ position: 'absolute', left: '30px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(17,17,17,0.6)', border: '1px solid var(--gold)', color: '#fff', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}>
-          <ChevronLeft size={24} />
-        </button>
-        <button onClick={handleNextSlide} style={{ position: 'absolute', right: '30px', top: '50%', transform: 'translateY(-50%)', background: 'rgba(17,17,17,0.6)', border: '1px solid var(--gold)', color: '#fff', borderRadius: '50%', width: '48px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}>
-          <ChevronRight size={24} />
-        </button>
-      </div>
-
-      {/* 2. Hallmarked Trust Bar */}
-      <div style={{ backgroundColor: 'var(--black)', borderBottom: '1px solid var(--charcoal-light)', padding: '24px 0', color: 'var(--white)' }}>
-        <div className="container" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-around', gap: '20px', textAlign: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <ShieldCheck size={28} color="var(--gold)" />
-            <span style={{ fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>100% BIS Hallmarked Gold</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Award size={28} color="var(--gold)" />
-            <span style={{ fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Certified Conflict-Free Diamonds</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Sparkles size={28} color="var(--gold)" />
-            <span style={{ fontSize: '0.85rem', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Free Insured Shipping & Return</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'center' }}>
+            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+              24K Gold <strong style={{ color: 'var(--ink)', fontSize: '1.02rem', marginLeft: 4 }}>₹{Number(currentRates.gold24k).toLocaleString('en-IN')}/g</strong>
+            </span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+              22K Gold <strong style={{ color: 'var(--ink)', fontSize: '1.02rem', marginLeft: 4 }}>₹{Number(currentRates.gold22k).toLocaleString('en-IN')}/g</strong>
+            </span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+              Silver <strong style={{ color: 'var(--silver-deep)', fontSize: '1.02rem', marginLeft: 4 }}>₹{Number(currentRates.silver).toLocaleString('en-IN')}/g</strong>
+            </span>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* 3. Browse by Category */}
-      <section style={{ padding: '80px 0', backgroundColor: 'var(--white)' }}>
+      {/* 3. Featured Collections — Asymmetrical Editorial Grid */}
+      <section className="section bg-ivory">
         <div className="container">
-          <div className="section-title">
-            <h2>Select by Category</h2>
+          <div className="section-head-center" style={{ marginBottom: 40 }}>
+            <h2>Featured Collections</h2>
+            <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)', marginTop: 6 }}>
+              Explore our signature gold, silver, and bridal showcase
+            </p>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '24px', justifyContent: 'center' }}>
-            {categories.map((cat, idx) => (
-              <div 
-                key={idx}
-                onClick={() => navigate(`/shop?${cat.filter}`)}
+
+          <div className="featured-bento">
+            {FEATURED_COLLECTIONS.map((item) => (
+              <Link
+                key={item.id}
+                to={item.to}
+                className={`featured-tile ${item.isMain ? 'featured-bento-main' : ''}`}
+              >
+                <PhotoSlot
+                  src={null}
+                  label={item.title}
+                  hint={item.hint}
+                  tone={item.tone}
+                  aspectRatio="auto"
+                  icon="camera"
+                  style={{ width: '100%', height: '100%', borderRadius: 16, border: 'none' }}
+                />
+                <div className="featured-tile-label">
+                  <span className="featured-tile-pill">{item.title}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Shop by Categories — 4-Column Square Image Grid */}
+      <section className="section bg-cream" style={{ borderTop: '1px solid var(--border-subtle)', borderBottom: '1px solid var(--border-subtle)' }}>
+        <div className="container">
+          <div className="section-head-center" style={{ marginBottom: 42 }}>
+            <h2>Shop by Categories</h2>
+          </div>
+
+          <div className="category-grid-8">
+            {CATEGORY_TILES.map((cat) => (
+              <Link key={cat.name} to={cat.to} className="category-tile">
+                <PhotoSlot
+                  src={null}
+                  label={cat.name}
+                  hint={cat.hint}
+                  tone={cat.tone}
+                  aspectRatio="1 / 1.04"
+                  icon="camera"
+                  style={{ width: '100%', borderRadius: 14 }}
+                />
+                <span className="category-tile-name">{cat.name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. About Shri Navrang Jewellers */}
+      <section className="section bg-sage">
+        <div className="container split-grid">
+          <PhotoSlot
+            src={null}
+            label="Our Showroom"
+            hint="public/images/about-showroom.jpg"
+            tone="sage"
+            aspectRatio="4 / 3.4"
+            icon="camera"
+          />
+
+          <div>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.6vw, 2.9rem)', marginBottom: 14 }}>
+              About {SHOWROOM.name}
+            </h2>
+            <p style={{ fontSize: '0.94rem', color: 'var(--ink-muted)', marginBottom: 24, maxWidth: 460 }}>
+              Serving Jhunjhunu since {SHOWROOM.established}, managed by {SHOWROOM.managedBy}. Dedicated to hallmarked gold, 925 sterling silver, and trusted family service.
+            </p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 26 }}>
+              {[
+                { val: '1921', lbl: 'Established' },
+                { val: '916', lbl: 'BIS Gold' },
+                { val: '925', lbl: 'Silver' },
+              ].map((stat) => (
+                <div
+                  key={stat.lbl}
+                  style={{
+                    background: 'rgba(255,255,255,0.82)',
+                    border: '1px solid rgba(70,101,75,0.18)',
+                    borderRadius: 12,
+                    padding: '12px 20px',
+                    textAlign: 'center',
+                    minWidth: 92,
+                  }}
+                >
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 700, color: 'var(--ink)' }}>
+                    {stat.val}
+                  </div>
+                  <div style={{ fontSize: '0.66rem', fontWeight: 600, color: 'var(--sage-ink)' }}>{stat.lbl}</div>
+                </div>
+              ))}
+            </div>
+            <Link to="/about" className="btn btn-gold btn-sm">
+              About Us <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Why Choose Us */}
+      <section className="section-compact bg-lavender">
+        <div className="container">
+          <div className="section-head-center" style={{ marginBottom: 32 }}>
+            <h2>Why Choose Us</h2>
+          </div>
+
+          <div className="why-grid">
+            {WHY_CHOOSE_US.map(({ icon: Icon, title, text, bg, color }) => (
+              <div key={title} className="why-card">
+                <div
+                  style={{
+                    width: 50,
+                    height: 50,
+                    borderRadius: '50%',
+                    background: bg,
+                    color,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 14px',
+                  }}
+                >
+                  <Icon size={22} />
+                </div>
+                <h3 style={{ fontSize: '1.35rem', marginBottom: 4 }}>{title}</h3>
+                <p style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Contact Us */}
+      <section className="section-compact bg-ivory" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <div className="container">
+          <div className="section-head-center" style={{ marginBottom: 28 }}>
+            <h2>Contact Us</h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+            {SHOWROOM.owners.map((owner, idx) => (
+              <div
+                key={owner.phoneRaw}
                 style={{
-                  position: 'relative',
-                  width: '210px',
-                  height: '260px',
-                  borderRadius: '6px',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  border: '1.5px solid rgba(212,175,55,0.1)',
-                  boxShadow: 'var(--shadow)',
-                  transition: 'var(--transition)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                  e.currentTarget.style.borderColor = 'var(--gold)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = 'rgba(212,175,55,0.1)';
+                  background: idx === 0 ? 'var(--gold-tint)' : 'var(--surface-silver)',
+                  border: `1px solid ${idx === 0 ? 'var(--gold-line)' : 'var(--silver-line)'}`,
+                  borderRadius: 16,
+                  padding: '26px 24px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  gap: 6,
                 }}
               >
-                <img 
-                  src={cat.image} 
-                  alt={cat.name} 
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-                <div style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: 0,
-                  width: '100%',
-                  backgroundImage: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
-                  padding: '20px 15px',
-                  textAlign: 'center'
-                }}>
-                  <h4 style={{ color: '#ffffff', fontSize: '0.95rem', fontWeight: 600, fontFamily: 'var(--font-body)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    {cat.name}
-                  </h4>
+                <h3 style={{ fontSize: '1.7rem' }}>{owner.name}</h3>
+                <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: 10 }}>
+                  {owner.phoneDisplay}
+                </div>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <a href={`tel:${owner.phoneRaw}`} className="btn btn-dark btn-sm">
+                    <Phone size={13} /> Call
+                  </a>
+                  <a
+                    href={getWhatsAppUrl(`Hello ${owner.name}, I would like to enquire about Shri Navrang Jewellers.`, owner.whatsappRaw)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-whatsapp btn-sm"
+                  >
+                    <MessageCircle size={13} /> WhatsApp
+                  </a>
                 </div>
               </div>
             ))}
@@ -215,139 +298,36 @@ const Home = ({ onShowToast }) => {
         </div>
       </section>
 
-      {/* 4. Featured Masterpieces */}
-      <section style={{ padding: '80px 0', backgroundColor: 'var(--alabaster)' }}>
-        <div className="container">
-          <div className="section-title">
-            <h2>Featured Masterpieces</h2>
-          </div>
-
-          {loading ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '30px' }}>
-              {[1, 2, 3, 4].map(n => (
-                <div key={n} style={{ height: '380px', border: '1px solid #eee' }} className="skeleton" />
-              ))}
-            </div>
-          ) : (
-            <>
-              <div className="cards-grid">
-                {products.map(prod => (
-                  <ProductCard key={prod._id} product={prod} onShowToast={onShowToast} />
-                ))}
-              </div>
-              <div style={{ textAlign: 'center', marginTop: '50px' }}>
-                <button onClick={() => navigate('/shop')} className="btn-outline">
-                  View All Masterpieces
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* 5. Brand Story */}
-      <section style={{ backgroundColor: 'var(--black)', color: '#ffffff', overflow: 'hidden', padding: '100px 0', borderTop: '1px solid var(--gold)', borderBottom: '1px solid var(--gold)' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center' }}>
+      {/* 8. Visit Our Showroom */}
+      <section className="bg-blush" style={{ padding: '40px 0', borderTop: '1px solid rgba(156,86,107,0.16)' }}>
+        <div
+          className="container"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 20,
+          }}
+        >
           <div>
-            <div style={{ display: 'inline-flex', padding: '4px 10px', backgroundColor: 'rgba(212,175,55,0.15)', border: '1px solid var(--gold)', borderRadius: '4px', gap: '6px', alignItems: 'center', marginBottom: '20px' }}>
-              <Award size={12} color="var(--gold)" />
-              <span style={{ fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '1px', fontWeight: 600, textTransform: 'uppercase' }}>The Artisanal Heritage</span>
-            </div>
-            <h2 style={{ fontFamily: 'var(--font-title)', color: '#ffffff', fontSize: '2.8rem', lineHeight: '1.2', marginBottom: '24px' }}>
-              Our Story of Devotion
-            </h2>
-            <p style={{ color: '#cccccc', lineHeight: '1.8', marginBottom: '20px', fontWeight: 300 }}>
-              Shri Navrang Jewellers was founded on a simple philosophy: gold is not just a metal; it is a sacred ornament carrying generations of Indian legacy, rituals, and emotions. For over four decades, our master artisans have breathed soul into gold, silver, and diamonds.
+            <h3 style={{ fontSize: '1.85rem', marginBottom: 6 }}>Visit Our Showroom</h3>
+            <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <MapPin size={15} color="var(--blush-ink)" /> {SHOWROOM.address}
+              <span>•</span>
+              <Clock size={14} color="var(--blush-ink)" /> {SHOWROOM.hours.days}, {SHOWROOM.hours.time}
             </p>
-            <p style={{ color: '#cccccc', lineHeight: '1.8', marginBottom: '30px', fontWeight: 300 }}>
-              Every filigree wire we twist, every Polki diamond we select, and every temple figure we carve is a tribute to India's breathtaking heritage. When you wear a Navrang masterpiece, you wear a piece of eternity.
-            </p>
-            <button onClick={() => navigate('/about')} className="btn-gold">
-              Read Heritage Story
-            </button>
           </div>
-          <div style={{ position: 'relative' }}>
-            <div style={{
-              position: 'absolute',
-              top: '-15px',
-              left: '-15px',
-              right: '15px',
-              bottom: '15px',
-              border: '2px solid var(--gold)',
-              borderRadius: '8px',
-              zIndex: 1
-            }} />
-            <img 
-              src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&q=80&w=600" 
-              alt="Artisan sculpting gold"
-              style={{
-                width: '100%',
-                borderRadius: '8px',
-                position: 'relative',
-                zIndex: 2,
-                boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
-                display: 'block'
-              }}
-            />
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a href={SHOWROOM.mapsDirectionsUrl} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm">
+              <MapPin size={14} /> Directions
+            </a>
+            <Link to="/contact" className="btn btn-silver btn-sm">
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* 6. Customer Testimonials */}
-      <section style={{ padding: '80px 0', backgroundColor: 'var(--white)' }}>
-        <div className="container">
-          <div className="section-title">
-            <h2>Patron Testimonials</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px' }}>
-            <div className="glass-panel" style={{ padding: '40px', borderRadius: '8px', border: '1px solid rgba(212,175,55,0.1)' }}>
-              <div style={{ display: 'flex', color: '#ffd700', gap: '4px', marginBottom: '16px' }}>
-                {[1,2,3,4,5].map(n => <Star key={n} size={16} fill="#ffd700" color="#ffd700" />)}
-              </div>
-              <p style={{ fontStyle: 'italic', lineHeight: '1.8', color: 'var(--charcoal)', marginBottom: '24px' }}>
-                "Ordered the Aditi temple choker for my wedding. The BIS 22k hallmark was fully certified, and the details of Goddess Lakshmi are breathtaking. Truly an heirloom piece."
-              </p>
-              <div>
-                <h5 style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--black)' }}>Aishwarya Sharma</h5>
-                <span style={{ fontSize: '0.75rem', color: 'var(--grey)' }}>Jhunjhunu, Rajasthan</span>
-              </div>
-            </div>
-
-            <div className="glass-panel" style={{ padding: '40px', borderRadius: '8px', border: '1px solid rgba(212,175,55,0.1)' }}>
-              <div style={{ display: 'flex', color: '#ffd700', gap: '4px', marginBottom: '16px' }}>
-                {[1,2,3,4,5].map(n => <Star key={n} size={16} fill="#ffd700" color="#ffd700" />)}
-              </div>
-              <p style={{ fontStyle: 'italic', lineHeight: '1.8', color: 'var(--charcoal)', marginBottom: '24px' }}>
-                "The Aria Solitaire Diamond Ring is absolutely stunning. Excellent brilliance. The magnifying lens zoom tool on their website helped me verify every facet before purchasing."
-              </p>
-              <div>
-                <h5 style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--black)' }}>Rohan Deshmukh</h5>
-                <span style={{ fontSize: '0.75rem', color: 'var(--grey)' }}>Mumbai, Maharashtra</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Custom responsive details for Home story grid */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @media (max-width: 768px) {
-          section[style*="gridTemplateColumns: 1fr 1fr"] {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
-          }
-          h1[style*="fontSize: 3.5rem"] {
-            font-size: 2.2rem !important;
-          }
-          div[style*="height: 600px"] {
-            height: 500px !important;
-          }
-          div[style*="padding: 0 80px"] {
-            padding: 0 20px !important;
-          }
-        }
-      `}} />
     </div>
   );
 };

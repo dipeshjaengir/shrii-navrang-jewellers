@@ -30,7 +30,6 @@ const PhotoSlot = ({
               <Icon size={22} strokeWidth={1.6} />
             </div>
             <div className="photo-slot-label">{label}</div>
-            {hint && <div className="photo-slot-hint">{hint}</div>}
           </div>
         </>
       )}

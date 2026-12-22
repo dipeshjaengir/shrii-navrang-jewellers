@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { MessageCircle, Search, Camera } from 'lucide-react';
+import { MessageCircle, Search } from 'lucide-react';
 import { SHOWCASE_PIECES, CATEGORIES, MATERIALS } from '../data/collections';
 import { getWhatsAppUrl } from '../data/showroom';
 import PieceCard from '../components/PieceCard';
@@ -132,19 +132,6 @@ const Collections = () => {
                 );
               })}
             </div>
-          </div>
-
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 7,
-              fontSize: '0.74rem',
-              color: 'var(--ink-soft)',
-              marginBottom: 22,
-            }}
-          >
-            <Camera size={14} color="var(--gold-deep)" /> Add your photos in <code>public/images/</code> &amp; update <code>src/data/collections.js</code>
           </div>
 
           {filtered.length === 0 ? (

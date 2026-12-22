@@ -1305,6 +1305,26 @@ img {
   .contact-dock-mobile {
     display: none;
   }
+  .site-footer {
+    padding: 36px 0 22px !important;
+  }
+  .footer-grid {
+    gap: 22px !important;
+    margin-bottom: 24px !important;
+  }
+  .footer-grid h4 {
+    margin-bottom: 10px !important;
+  }
+  .footer-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px !important;
+  }
+  .footer-bottom {
+    padding-top: 14px !important;
+    gap: 6px !important;
+    flex-direction: column;
+  }
   body {
     padding-bottom: 0;
   }

@@ -6,6 +6,7 @@ import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 const Footer = () => {
   return (
     <footer
+      className="site-footer"
       style={{
         background: 'linear-gradient(135deg, var(--surface-cream) 0%, var(--surface-lavender) 52%, var(--surface-silver) 100%)',
         color: 'var(--ink-muted)',
@@ -16,6 +17,7 @@ const Footer = () => {
     >
       <div className="container">
         <div
+          className="footer-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -62,7 +64,7 @@ const Footer = () => {
             <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
               Explore
             </h4>
-            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <ul className="footer-links" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
                 { to: '/', label: 'Home' },
                 { to: '/collections', label: 'Collections' },
@@ -136,6 +138,7 @@ const Footer = () => {
         </div>
 
         <div
+          className="footer-bottom"
           style={{
             borderTop: '1px solid rgba(36,33,30,0.08)',
             paddingTop: 20,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Clock, ShieldCheck, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Clock, ShieldCheck, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 
 const Footer = () => {
@@ -152,6 +152,34 @@ const Footer = () => {
         >
           <span>© {new Date().getFullYear()} {SHOWROOM.name}</span>
           <span>Jhunjhunu, Rajasthan • Since {SHOWROOM.established}</span>
+        </div>
+
+        <div
+          style={{
+            borderTop: '1px solid rgba(36,33,30,0.06)',
+            marginTop: 16,
+            paddingTop: 14,
+            textAlign: 'center',
+            fontSize: '0.74rem',
+            color: 'var(--ink-soft)',
+          }}
+        >
+          Designed &amp; Developed by{' '}
+          <a
+            href="https://wa.me/917742111581"
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              color: 'var(--gold-deep)',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 3,
+              verticalAlign: 'bottom',
+            }}
+          >
+            Dipesh Jangir <ArrowUpRight size={13} strokeWidth={2.2} />
+          </a>
         </div>
       </div>
     </footer>

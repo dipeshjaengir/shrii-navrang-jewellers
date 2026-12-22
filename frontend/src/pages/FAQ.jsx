@@ -7,21 +7,7 @@ const FAQ = () => {
 
   return (
     <div>
-      <section
-        style={{
-          padding: '58px 0 46px',
-          textAlign: 'center',
-          background: 'linear-gradient(125deg, var(--surface-blush) 0%, var(--surface-ivory) 50%, var(--surface-lavender) 100%)',
-          borderBottom: '1px solid var(--border-subtle)',
-        }}
-      >
-        <div className="container">
-          <div className="eyebrow eyebrow-blush">Quick Answers</div>
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.5rem)' }}>FAQ</h1>
-        </div>
-      </section>
-
-      <section className="section bg-ivory">
+      <section className="section bg-ivory" style={{ paddingTop: 36 }}>
         <div className="container" style={{ maxWidth: 820 }}>
           {FAQ_CATEGORIES.map((category, catIdx) => (
             <div key={category.title} style={{ marginBottom: 38 }}>

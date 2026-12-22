@@ -83,7 +83,7 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
 
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <a
-            href={getWhatsAppUrl('Hello Shri Navrang Jewellers, please share today’s live gold and silver rates.')}
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
             className="btn btn-whatsapp btn-sm"

@@ -15,9 +15,6 @@ const PieceDetails = () => {
   ).slice(0, 4);
 
   const displayTitle = piece.name || piece.category;
-  const enquiryMessage = piece.name
-    ? `Hello Shri Navrang Jewellers, I would like to enquire about "${piece.name}".`
-    : `Hello Shri Navrang Jewellers, I would like to enquire about your ${piece.category} collection.`;
 
   const specs = [
     { label: 'Collection', value: piece.category, bg: 'var(--surface-sage)' },
@@ -109,7 +106,7 @@ const PieceDetails = () => {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 22 }}>
                 <a
-                  href={getWhatsAppUrl(enquiryMessage, SHOWROOM.owners[0].whatsappRaw)}
+                  href={getWhatsAppUrl(SHOWROOM.owners[0].whatsappRaw)}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-whatsapp"

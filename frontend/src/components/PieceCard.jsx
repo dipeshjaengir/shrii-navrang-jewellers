@@ -15,9 +15,6 @@ export const getPieceTone = (piece) => {
 const PieceCard = ({ piece }) => {
   const tone = getPieceTone(piece);
   const displayTitle = piece.name || piece.category;
-  const enquiryText = piece.name
-    ? `Hello Shri Navrang Jewellers, I would like to enquire about "${piece.name}".`
-    : `Hello Shri Navrang Jewellers, I would like to enquire about your ${piece.category} collection.`;
 
   return (
     <article className="piece-card">
@@ -50,7 +47,7 @@ const PieceCard = ({ piece }) => {
             View <ArrowUpRight size={13} />
           </Link>
           <a
-            href={getWhatsAppUrl(enquiryText)}
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
             className="btn btn-whatsapp btn-sm"

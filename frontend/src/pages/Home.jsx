@@ -284,7 +284,7 @@ const Home = ({ rates }) => {
                     <Phone size={13} /> Call
                   </a>
                   <a
-                    href={getWhatsAppUrl(`Hello ${owner.name}, I would like to enquire about Shri Navrang Jewellers.`, owner.whatsappRaw)}
+                    href={getWhatsAppUrl(owner.whatsappRaw)}
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn-whatsapp btn-sm"

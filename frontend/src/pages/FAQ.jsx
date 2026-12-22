@@ -71,7 +71,7 @@ const FAQ = () => {
           >
             <h3 style={{ fontSize: '1.7rem', marginBottom: 12 }}>Need Quick Help?</h3>
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 10 }}>
-              <a href={getWhatsAppUrl('Hello Shri Navrang Jewellers, I have a quick question.')} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
+              <a href={getWhatsAppUrl()} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
                 <MessageCircle size={14} /> Enquire on WhatsApp
               </a>
             </div>

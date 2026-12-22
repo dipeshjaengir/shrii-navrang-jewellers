@@ -171,7 +171,7 @@ const Collections = () => {
               </p>
             </div>
             <a
-              href={getWhatsAppUrl('Hello Shri Navrang Jewellers, I would like to request a custom jewellery design.')}
+              href={getWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
               className="btn btn-whatsapp"

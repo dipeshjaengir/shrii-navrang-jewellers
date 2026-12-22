@@ -42,10 +42,8 @@ export const SHOWROOM = {
   },
 };
 
-export const getWhatsAppUrl = (
-  message = 'Hello Shri Navrang Jewellers, I would like to enquire about your jewellery collections and showroom visit.',
-  number = SHOWROOM.owners[0].whatsappRaw
-) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+export const getWhatsAppUrl = (number = SHOWROOM.owners[0].whatsappRaw) =>
+  `https://wa.me/${number}`;
 
 export const TESTIMONIALS = [
   {

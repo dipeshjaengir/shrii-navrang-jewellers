@@ -21,7 +21,11 @@ const ContactUs = ({ onShowToast }) => {
       return;
     }
     const text = `Hello Shri Navrang Jewellers,\nName: ${form.name}\nPhone: ${form.phone || 'Not provided'}\nPurpose: ${form.purpose}\nMessage: ${form.message}`;
-    window.open(getWhatsAppUrl(text, SHOWROOM.owners[0].whatsappRaw), '_blank', 'noopener,noreferrer');
+    window.open(
+      `https://wa.me/${SHOWROOM.owners[0].whatsappRaw}?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
     onShowToast?.('Opening WhatsApp with your enquiry.', 'success');
     setForm({ name: '', phone: '', purpose: 'Showroom Visit', message: '' });
   };
@@ -83,14 +87,11 @@ const ContactUs = ({ onShowToast }) => {
                   padding: '24px 26px',
                 }}
               >
-                <div style={{ fontSize: '0.64rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: idx === 0 ? 'var(--gold-deep)' : 'var(--silver-deep)' }}>
-                  {owner.role}
-                </div>
-                <h3 style={{ fontSize: '1.65rem', margin: '4px 0' }}>{owner.name}</h3>
+                <h3 style={{ fontSize: '1.65rem', margin: '0 0 4px' }}>{owner.name}</h3>
                 <div style={{ fontSize: '0.92rem', fontWeight: 600, marginBottom: 14 }}>{owner.phoneDisplay}</div>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <a href={`tel:${owner.phoneRaw}`} className="btn btn-dark btn-sm"><Phone size={13} /> Call</a>
-                  <a href={getWhatsAppUrl(`Hello ${owner.name}, I would like to connect regarding Shri Navrang Jewellers.`, owner.whatsappRaw)} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
+                  <a href={getWhatsAppUrl(owner.whatsappRaw)} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
                     <MessageCircle size={13} /> WhatsApp
                   </a>
                 </div>

@@ -101,7 +101,7 @@ const Footer = () => {
                       <Phone size={13} /> {owner.phoneDisplay}
                     </a>
                     <a
-                      href={getWhatsAppUrl(`Hello ${owner.name}, I would like to enquire about Shri Navrang Jewellers.`, owner.whatsappRaw)}
+                      href={getWhatsAppUrl(owner.whatsappRaw)}
                       target="_blank"
                       rel="noreferrer"
                       style={{ color: 'var(--whatsapp-dark)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.74rem' }}

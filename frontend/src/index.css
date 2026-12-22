@@ -1248,49 +1248,36 @@ img {
     font-size: 1.15rem;
   }
   .campaign-hero {
-    --slide-w: calc(100vw - 24px);
-    --slide-gap: 12px;
-    padding: 12px 0 18px;
+    --slide-w: calc(100vw - 20px);
+    --slide-gap: 10px;
+    padding: 10px 0 16px;
   }
   .campaign-stage {
-    height: 360px;
-  }
-  .campaign-portrait-inner {
-    grid-template-columns: 1fr;
-    padding: 12px 12px 14px;
-    gap: 10px;
-    text-align: center;
-    align-items: center;
-    grid-template-rows: 1fr auto;
-  }
-  .campaign-portrait-media {
-    order: 1;
-    padding: 0;
-    min-height: 0;
-  }
-  .campaign-portrait-copy {
-    order: 2;
-    align-items: center;
-  }
-  .campaign-portrait-tagline {
-    font-size: 0.86rem;
-    margin-bottom: 2px;
-  }
-  .campaign-portrait-title {
-    font-size: 1.55rem;
-    margin-bottom: 10px;
-  }
-  .campaign-portrait-cta {
-    padding: 8px 18px;
-    font-size: 0.64rem;
+    height: clamp(460px, 72vh, 560px);
   }
   .campaign-copy {
-    left: 20px;
-    right: 20px;
+    left: 18px;
+    right: 68px;
+    top: auto;
+    bottom: 24px;
+    transform: none;
     max-width: none;
   }
+  .campaign-title {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
   .campaign-arrow {
-    display: none;
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    background: rgba(255, 253, 249, 0.8);
+  }
+  .campaign-arrow-prev {
+    left: 16px;
+  }
+  .campaign-arrow-next {
+    right: 16px;
   }
   .campaign-cta {
     padding: 10px 20px;
@@ -1306,12 +1293,19 @@ img {
     gap: 16px;
   }
   .contact-dock-desktop {
-    display: none;
+    display: flex;
+    right: 14px;
+    bottom: 18px;
+    gap: 9px;
+  }
+  .contact-dock-desktop .dock-icon {
+    width: 42px;
+    height: 42px;
   }
   .contact-dock-mobile {
-    display: grid;
+    display: none;
   }
   body {
-    padding-bottom: 66px;
+    padding-bottom: 0;
   }
 }

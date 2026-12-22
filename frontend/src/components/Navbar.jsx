@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Coins, Phone } from 'lucide-react';
+import { Menu, X, Coins } from 'lucide-react';
 import { SHOWROOM } from '../data/showroom';
 import RatesModal from './RatesModal';
 
@@ -53,9 +53,6 @@ const Navbar = ({ rates }) => {
             <button type="button" className="nav-rate-btn" onClick={() => setRatesOpen(true)}>
               <Coins size={14} /> Gold &amp; Silver Rate
             </button>
-            <a href={`tel:${SHOWROOM.owners[0].phoneRaw}`} className="btn btn-gold btn-sm">
-              <Phone size={13} /> Call Owner
-            </a>
           </div>
 
           {/* Mobile Trigger */}
@@ -89,13 +86,6 @@ const Navbar = ({ rates }) => {
             >
               <Coins size={14} /> Today&apos;s Gold &amp; Silver Rate
             </button>
-            <a
-              href={`tel:${SHOWROOM.owners[0].phoneRaw}`}
-              className="btn btn-gold"
-              style={{ width: '100%' }}
-            >
-              <Phone size={14} /> Call {SHOWROOM.owners[0].name}
-            </a>
           </div>
         )}
       </header>

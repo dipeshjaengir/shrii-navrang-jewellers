@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Phone, MessageCircle, Coins } from 'lucide-react';
+import { X, MessageCircle, Coins } from 'lucide-react';
 import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 
 const RatesModal = ({ isOpen, onClose, rates }) => {
@@ -81,17 +81,15 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
           Excludes making charges &amp; GST. Confirm live counter rate below.
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-          <a href={`tel:${SHOWROOM.owners[0].phoneRaw}`} className="btn btn-gold btn-sm">
-            <Phone size={14} /> Call Now
-          </a>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
           <a
             href={getWhatsAppUrl('Hello Shri Navrang Jewellers, please share today’s live gold and silver rates.')}
             target="_blank"
             rel="noreferrer"
             className="btn btn-whatsapp btn-sm"
+            style={{ width: '100%' }}
           >
-            <MessageCircle size={14} /> WhatsApp
+            <MessageCircle size={14} /> Enquire on WhatsApp
           </a>
         </div>
       </div>

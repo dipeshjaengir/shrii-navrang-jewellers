@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, MessageCircle, Phone, ShieldCheck, MapPin } from 'lucide-react';
+import { ArrowLeft, MessageCircle, ShieldCheck, MapPin } from 'lucide-react';
 import { SHOWCASE_PIECES } from '../data/collections';
 import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 import PhotoSlot from '../components/PhotoSlot';
@@ -115,9 +115,6 @@ const PieceDetails = () => {
                   className="btn btn-whatsapp"
                 >
                   <MessageCircle size={15} /> Enquire on WhatsApp
-                </a>
-                <a href={`tel:${SHOWROOM.owners[0].phoneRaw}`} className="btn btn-gold">
-                  <Phone size={15} /> Call Owner
                 </a>
               </div>
 

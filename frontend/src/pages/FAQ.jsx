@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Phone, MessageCircle } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { FAQ_CATEGORIES, SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 
 const FAQ = () => {
@@ -71,11 +71,8 @@ const FAQ = () => {
           >
             <h3 style={{ fontSize: '1.7rem', marginBottom: 12 }}>Need Quick Help?</h3>
             <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 10 }}>
-              <a href={`tel:${SHOWROOM.owners[0].phoneRaw}`} className="btn btn-gold btn-sm">
-                <Phone size={14} /> {SHOWROOM.owners[0].phoneDisplay}
-              </a>
               <a href={getWhatsAppUrl('Hello Shri Navrang Jewellers, I have a quick question.')} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-sm">
-                <MessageCircle size={14} /> WhatsApp
+                <MessageCircle size={14} /> Enquire on WhatsApp
               </a>
             </div>
           </div>

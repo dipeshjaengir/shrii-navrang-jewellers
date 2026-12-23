@@ -119,11 +119,30 @@ const Footer = () => {
             <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
               Visit Showroom
             </h4>
-            <div style={{ display: 'flex', gap: 9, marginBottom: 12, alignItems: 'flex-start', fontSize: '0.8rem' }}>
-              <MapPin size={16} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>{SHOWROOM.address}</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 14 }}>
+              {SHOWROOM.branches.map((branch) => (
+                <div key={branch.name} style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.8rem' }}>
+                  <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start' }}>
+                    <MapPin size={16} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <span>
+                      <strong style={{ display: 'block', color: 'var(--ink)', fontSize: '0.78rem' }}>{branch.name}</strong>
+                      {branch.address}
+                    </span>
+                  </div>
+                  <div style={{ paddingLeft: 25 }}>
+                    <a
+                      href={branch.mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-silver btn-sm"
+                    >
+                      View on Google Maps
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div style={{ display: 'flex', gap: 9, marginBottom: 16, alignItems: 'flex-start', fontSize: '0.8rem' }}>
+            <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', fontSize: '0.8rem' }}>
               <Clock size={15} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
               <span>
                 {SHOWROOM.hours.days}: {SHOWROOM.hours.time}
@@ -131,9 +150,6 @@ const Footer = () => {
                 ({SHOWROOM.hours.closedNote})
               </span>
             </div>
-            <a href={SHOWROOM.mapsDirectionsUrl} target="_blank" rel="noreferrer" className="btn btn-silver btn-sm">
-              Google Maps
-            </a>
           </div>
         </div>
 

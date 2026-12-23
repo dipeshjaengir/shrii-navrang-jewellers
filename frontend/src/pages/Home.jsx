@@ -310,19 +310,40 @@ const Home = ({ rates }) => {
             gap: 20,
           }}
         >
-          <div>
-            <h3 style={{ fontSize: '1.85rem', marginBottom: 6 }}>Visit Our Showroom</h3>
-            <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-              <MapPin size={15} color="var(--blush-ink)" /> {SHOWROOM.address}
-              <span>•</span>
-              <Clock size={14} color="var(--blush-ink)" /> {SHOWROOM.hours.days}, {SHOWROOM.hours.time}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <h3 style={{ fontSize: '1.85rem', marginBottom: 2 }}>Visit Our Showroom</h3>
+            {SHOWROOM.branches.map((branch) => (
+              <div
+                key={branch.name}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  flexWrap: 'wrap',
+                  fontSize: '0.84rem',
+                  color: 'var(--ink-muted)',
+                }}
+              >
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <MapPin size={15} color="var(--blush-ink)" />
+                  <strong style={{ color: 'var(--ink)' }}>{branch.name}:</strong> {branch.address}
+                </span>
+                <a
+                  href={branch.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-silver btn-sm"
+                >
+                  <MapPin size={13} /> View on Google Maps
+                </a>
+              </div>
+            ))}
+            <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              <Clock size={14} color="var(--blush-ink)" /> {SHOWROOM.hours.days}, {SHOWROOM.hours.time} ({SHOWROOM.hours.closedNote})
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a href={SHOWROOM.mapsDirectionsUrl} target="_blank" rel="noreferrer" className="btn btn-gold btn-sm">
-              <MapPin size={14} /> Directions
-            </a>
-            <Link to="/contact" className="btn btn-silver btn-sm">
+            <Link to="/contact" className="btn btn-gold btn-sm">
               Contact Us
             </Link>
           </div>

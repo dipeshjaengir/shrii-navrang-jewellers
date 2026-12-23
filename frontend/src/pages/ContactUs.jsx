@@ -98,12 +98,29 @@ const ContactUs = ({ onShowToast }) => {
               </div>
             ))}
 
-            <div style={{ background: 'var(--surface-lavender)', border: '1px solid rgba(100,81,140,0.18)', borderRadius: 18, padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 12, fontSize: '0.84rem' }}>
-              <span style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                <MapPin size={17} color="var(--lavender-ink)" style={{ flexShrink: 0, marginTop: 2 }} />
-                {SHOWROOM.address}
-              </span>
-              <span style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <div style={{ background: 'var(--surface-lavender)', border: '1px solid rgba(100,81,140,0.18)', borderRadius: 18, padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 16, fontSize: '0.84rem' }}>
+              {SHOWROOM.branches.map((branch) => (
+                <div key={branch.name} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <span style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                    <MapPin size={17} color="var(--lavender-ink)" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <span>
+                      <strong style={{ display: 'block', color: 'var(--ink)' }}>{branch.name}</strong>
+                      {branch.address}
+                    </span>
+                  </span>
+                  <div style={{ paddingLeft: 27 }}>
+                    <a
+                      href={branch.mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-silver btn-sm"
+                    >
+                      <MapPin size={13} /> View on Google Maps
+                    </a>
+                  </div>
+                </div>
+              ))}
+              <span style={{ display: 'flex', gap: 10, alignItems: 'center', paddingTop: 4, borderTop: '1px solid rgba(100,81,140,0.14)' }}>
                 <Clock size={16} color="var(--lavender-ink)" />
                 {SHOWROOM.hours.days}: {SHOWROOM.hours.time} ({SHOWROOM.hours.closedNote})
               </span>

@@ -17,7 +17,26 @@ export const SHOWROOM = {
     'https://maps.google.com/maps?q=Shri%20Navrang%20Jewellers,%20BR%20Tower,%20Jhunjhunu&t=&z=16&ie=UTF8&iwloc=&output=embed',
   mapsDirectionsUrl:
     'https://www.google.com/maps/search/?api=1&query=Shri+Navrang+Jewellers+BR+Tower+Jhunjhunu+Rajasthan+333001',
+  branches: [
+    {
+      name: 'Branch 1 – Jhunjhunu',
+      address: 'BR Tower, Near Sonu Monu Complex, Jhunjhunu, Rajasthan - 333001',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Shri+Navrang+Jewellers+BR+Tower+Jhunjhunu+Rajasthan+333001',
+    },
+    {
+      name: 'Branch 2 – Chirawa',
+      address: 'Bapu Bazaar, Chirawa, Rajasthan',
+      mapsUrl: 'https://maps.app.goo.gl/trFtqDcFu1cheswh9?g_st=iw',
+    },
+  ],
   owners: [
+    {
+      name: 'Mukesh Jangir',
+      phoneDisplay: '+91 89528 18666',
+      phoneRaw: '+918952818666',
+      whatsappRaw: '918952818666',
+    },
     {
       name: 'CA Ajay Jangir',
       role: 'Owner & Principal Advisor',

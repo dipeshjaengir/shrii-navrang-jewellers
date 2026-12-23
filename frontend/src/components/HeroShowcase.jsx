@@ -46,46 +46,6 @@ export const HERO_BANNERS = [
     to: '/collections',
     scrim: 'linear-gradient(90deg, rgba(44, 34, 24, 0.72) 0%, rgba(44, 34, 24, 0.3) 40%, rgba(44, 34, 24, 0.04) 72%)',
   },
-  {
-    id: 'gold-necklace',
-    image: '/images/hero/banner-gold-necklace.jpg',
-    objectPosition: 'center center',
-    tagline: 'Pure 22K BIS Hallmarked',
-    title: 'Signature Gold Necklaces',
-    cta: 'Explore Now',
-    to: '/collections?material=Gold',
-    scrim: 'linear-gradient(90deg, rgba(54, 38, 12, 0.76) 0%, rgba(54, 38, 12, 0.38) 42%, rgba(54, 38, 12, 0.04) 75%)',
-  },
-  {
-    id: 'traditional-gold',
-    image: '/images/hero/banner-traditional-gold.jpg',
-    objectPosition: 'center center',
-    tagline: 'Timeless Shekhawati artistry',
-    title: 'Traditional Gold',
-    cta: 'Explore Now',
-    to: '/collections?category=Gold%20Jewellery',
-    scrim: 'linear-gradient(90deg, rgba(34, 52, 38, 0.76) 0%, rgba(34, 52, 38, 0.38) 42%, rgba(34, 52, 38, 0.04) 75%)',
-  },
-  {
-    id: 'silver',
-    image: '/images/hero/banner-silver.jpg',
-    objectPosition: 'center center',
-    tagline: 'Luminous 925 sterling silver',
-    title: 'Silver Elegance',
-    cta: 'Explore Now',
-    to: '/collections?material=Silver',
-    scrim: 'linear-gradient(90deg, rgba(38, 44, 62, 0.78) 0%, rgba(38, 44, 62, 0.4) 42%, rgba(38, 44, 62, 0.04) 75%)',
-  },
-  {
-    id: 'closeup',
-    image: '/images/hero/banner-closeup.jpg',
-    objectPosition: 'center center',
-    tagline: 'Crafted since 1921 • Jhunjhunu',
-    title: 'Shri Navrang Jewellers',
-    cta: 'View Collections',
-    to: '/collections',
-    scrim: 'linear-gradient(90deg, rgba(58, 32, 42, 0.76) 0%, rgba(58, 32, 42, 0.38) 42%, rgba(58, 32, 42, 0.04) 75%)',
-  },
 ];
 
 const HeroShowcase = () => {
@@ -168,26 +128,29 @@ const HeroShowcase = () => {
             >
               <img
                 src={banner.image}
-                alt={banner.title}
+                alt={banner.title || banner.alt}
                 className="campaign-img"
                 style={{ objectPosition: banner.objectPosition || 'center center' }}
                 draggable="false"
                 decoding="async"
               />
-              <div className="campaign-scrim" style={{ background: banner.scrim }} />
-
-              <div className="campaign-copy">
-                <p className="campaign-tagline">{banner.tagline}</p>
-                <h1 className="campaign-title">{banner.title}</h1>
-                <Link
-                  to={banner.to}
-                  className="campaign-cta"
-                  onClick={(e) => e.stopPropagation()}
-                  tabIndex={isActive ? 0 : -1}
-                >
-                  {banner.cta}
-                </Link>
-              </div>
+              {banner.showOverlay !== false && (
+                <>
+                  <div className="campaign-scrim" style={{ background: banner.scrim }} />
+                  <div className="campaign-copy">
+                    <p className="campaign-tagline">{banner.tagline}</p>
+                    <h1 className="campaign-title">{banner.title}</h1>
+                    <Link
+                      to={banner.to}
+                      className="campaign-cta"
+                      onClick={(e) => e.stopPropagation()}
+                      tabIndex={isActive ? 0 : -1}
+                    >
+                      {banner.cta}
+                    </Link>
+                  </div>
+                </>
+              )}
             </div>
           );
         })}
@@ -221,7 +184,7 @@ const HeroShowcase = () => {
               type="button"
               role="tab"
               aria-selected={isActive}
-              aria-label={`Show ${banner.title}`}
+              aria-label={`Show slide ${idx + 1}`}
               className={`campaign-dot ${isActive ? 'is-active' : ''}`}
               onClick={() => goTo(idx)}
             />

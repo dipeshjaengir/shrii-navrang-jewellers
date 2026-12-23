@@ -1048,9 +1048,8 @@ img {
 .featured-bento {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 260px 260px;
   gap: 20px;
-  min-height: 520px;
 }
 
 .featured-bento-main {

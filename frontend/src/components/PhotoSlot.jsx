@@ -10,6 +10,7 @@ const PhotoSlot = ({
   tone = 'gold',
   className = '',
   style = {},
+  objectPosition = 'center center',
   icon = 'gem',
 }) => {
   const Icon = icon === 'camera' ? Camera : Gem;
@@ -21,7 +22,12 @@ const PhotoSlot = ({
       style={{ aspectRatio, ...style }}
     >
       {src ? (
-        <img src={src} alt={alt || label} loading="lazy" />
+        <img
+          src={src}
+          alt={alt || label}
+          loading="lazy"
+          style={{ objectPosition }}
+        />
       ) : (
         <>
           <span className="photo-slot-frame" aria-hidden="true" />

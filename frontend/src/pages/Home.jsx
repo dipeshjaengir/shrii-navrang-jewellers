@@ -20,7 +20,8 @@ const FEATURED_COLLECTIONS = [
   {
     id: 'gold',
     title: 'Gold Jewellery',
-    hint: 'public/images/featured-gold.jpg',
+    image: '/images/hero/banner-gold-necklace.jpg',
+    objectPosition: '68% center',
     tone: 'gold',
     to: '/collections?material=Gold',
     isMain: true,
@@ -28,28 +29,30 @@ const FEATURED_COLLECTIONS = [
   {
     id: 'bridal',
     title: 'Bridal Jewellery',
-    hint: 'public/images/featured-bridal.jpg',
+    image: '/images/categories/featured-bridal.jpg',
+    objectPosition: 'center center',
     tone: 'blush',
     to: '/collections?category=Bridal%20Collection',
   },
   {
     id: 'silver',
     title: 'Silver Jewellery',
-    hint: 'public/images/featured-silver.jpg',
+    image: '/images/hero/banner-silver.jpg',
+    objectPosition: '68% center',
     tone: 'silver',
     to: '/collections?material=Silver',
   },
 ];
 
 const CATEGORY_TILES = [
-  { name: 'Gold Jewellery', hint: 'public/images/cat-gold.jpg', tone: 'gold', to: '/collections?material=Gold' },
-  { name: 'Silver Jewellery', hint: 'public/images/cat-silver.jpg', tone: 'silver', to: '/collections?material=Silver' },
-  { name: 'Bridal Jewellery', hint: 'public/images/cat-bridal.jpg', tone: 'blush', to: '/collections?category=Bridal%20Collection' },
-  { name: 'Earrings', hint: 'public/images/cat-earrings.jpg', tone: 'sage', to: '/collections?category=Earrings' },
-  { name: 'Necklaces', hint: 'public/images/cat-necklaces.jpg', tone: 'lavender', to: '/collections?category=Gold%20Jewellery' },
-  { name: 'Finger Rings', hint: 'public/images/cat-rings.jpg', tone: 'gold', to: '/collections?category=Rings' },
-  { name: 'Bangles', hint: 'public/images/cat-bangles.jpg', tone: 'sage', to: '/collections?category=Gold%20Jewellery' },
-  { name: 'Pendants', hint: 'public/images/cat-pendants.jpg', tone: 'lavender', to: '/collections?material=Gold' },
+  { name: 'Gold Jewellery', image: '/images/hero/banner-gold-necklace.jpg', objectPosition: '70% center', tone: 'gold', to: '/collections?material=Gold' },
+  { name: 'Silver Jewellery', image: '/images/hero/banner-silver.jpg', objectPosition: '68% center', tone: 'silver', to: '/collections?material=Silver' },
+  { name: 'Bridal Jewellery', image: '/images/categories/cat-bridal.jpg', objectPosition: 'center center', tone: 'blush', to: '/collections?category=Bridal%20Collection' },
+  { name: 'Earrings', image: '/images/categories/cat-earrings.jpg', objectPosition: 'center center', tone: 'sage', to: '/collections?category=Earrings' },
+  { name: 'Necklaces', image: '/images/categories/cat-necklaces.jpg', objectPosition: 'center center', tone: 'lavender', to: '/collections?category=Necklaces' },
+  { name: 'Finger Rings', image: '/images/categories/cat-rings.jpg', objectPosition: 'center center', tone: 'gold', to: '/collections?category=Finger%20Rings' },
+  { name: 'Bangles', image: '/images/hero/banner-traditional-gold.jpg', objectPosition: '68% center', tone: 'sage', to: '/collections?category=Bangles' },
+  { name: 'Pendants', image: '/images/categories/cat-pendants.jpg', objectPosition: 'center center', tone: 'lavender', to: '/collections?category=Pendants' },
 ];
 
 const WHY_CHOOSE_US = [
@@ -126,11 +129,12 @@ const Home = ({ rates }) => {
                 className={`featured-tile ${item.isMain ? 'featured-bento-main' : ''}`}
               >
                 <PhotoSlot
-                  src={null}
+                  src={item.image}
+                  alt={item.title}
                   label={item.title}
-                  hint={item.hint}
                   tone={item.tone}
                   aspectRatio="auto"
+                  objectPosition={item.objectPosition}
                   icon="camera"
                   style={{ width: '100%', height: '100%', borderRadius: 16, border: 'none' }}
                 />
@@ -154,11 +158,12 @@ const Home = ({ rates }) => {
             {CATEGORY_TILES.map((cat) => (
               <Link key={cat.name} to={cat.to} className="category-tile">
                 <PhotoSlot
-                  src={null}
+                  src={cat.image}
+                  alt={cat.name}
                   label={cat.name}
-                  hint={cat.hint}
                   tone={cat.tone}
                   aspectRatio="1 / 1.04"
+                  objectPosition={cat.objectPosition}
                   icon="camera"
                   style={{ width: '100%', borderRadius: 14 }}
                 />

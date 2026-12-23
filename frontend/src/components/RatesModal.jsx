@@ -51,9 +51,9 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 18 }}>
           {[
-            { label: '24K Gold (999)', value: `₹${Number(currentRates.gold24k).toLocaleString('en-IN')}`, bg: 'var(--gold-tint)', border: 'var(--gold-line)' },
-            { label: '22K Gold (916)', value: `₹${Number(currentRates.gold22k).toLocaleString('en-IN')}`, bg: 'var(--surface-blush)', border: 'rgba(156,86,107,0.2)' },
-            { label: 'Silver (999)', value: `₹${Number(currentRates.silver).toLocaleString('en-IN')}`, bg: 'var(--surface-silver)', border: 'var(--silver-line)' },
+            { label: '22KT Gold', value: `₹${Number(currentRates.gold22k).toLocaleString('en-IN')}`, bg: 'var(--gold-tint)', border: 'var(--gold-line)' },
+            { label: '18KT Gold', value: `₹${Number(currentRates.gold18k).toLocaleString('en-IN')}`, bg: 'var(--surface-blush)', border: 'rgba(156,86,107,0.2)' },
+            { label: 'Silver', value: `₹${Number(currentRates.silver).toLocaleString('en-IN')}`, bg: 'var(--surface-silver)', border: 'var(--silver-line)' },
           ].map((row) => (
             <div
               key={row.label}
@@ -67,11 +67,11 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
                 borderRadius: 12,
               }}
             >
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink)' }}>
+              <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink)' }}>
                 {row.label}
               </span>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--ink)' }}>
-                {row.value} <small style={{ fontSize: '0.68rem', fontFamily: 'var(--font-body)', color: 'var(--ink-muted)' }}>/g</small>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 700, color: 'var(--ink)' }}>
+                {row.value}
               </span>
             </div>
           ))}

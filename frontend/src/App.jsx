@@ -5,7 +5,6 @@ import Footer from './components/Footer';
 import ContactDock from './components/ContactDock';
 import Toast from './components/Toast';
 import { SHOWROOM } from './data/showroom';
-import { API_URL } from './config';
 
 import Home from './pages/Home';
 import Collections from './pages/Collections';
@@ -24,33 +23,8 @@ function ScrollToTop() {
 }
 
 function App() {
-  const [rates, setRates] = useState(SHOWROOM.defaultRates);
+  const rates = SHOWROOM.defaultRates;
   const [toast, setToast] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    const loadRates = async () => {
-      try {
-        const res = await fetch(`${API_URL}/rates`);
-        if (res.ok) {
-          const data = await res.json();
-          if (active && data?.gold24k) {
-            setRates({
-              gold24k: data.gold24k,
-              gold22k: data.gold22k,
-              silver: data.silver,
-            });
-          }
-        }
-      } catch {
-        // Fallback silently to default indicative rates when backend is offline
-      }
-    };
-    loadRates();
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });

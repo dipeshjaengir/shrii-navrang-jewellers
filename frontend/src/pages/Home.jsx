@@ -95,14 +95,14 @@ const Home = ({ rates }) => {
           </span>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-              24K Gold <strong style={{ color: 'var(--ink)', fontSize: '1.02rem', marginLeft: 4 }}>₹{Number(currentRates.gold24k).toLocaleString('en-IN')}/g</strong>
+            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              22KT Gold – <strong style={{ color: 'var(--ink)', fontSize: '1.08rem', marginLeft: 2 }}>₹{Number(currentRates.gold22k).toLocaleString('en-IN')}</strong>
             </span>
-            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-              22K Gold <strong style={{ color: 'var(--ink)', fontSize: '1.02rem', marginLeft: 4 }}>₹{Number(currentRates.gold22k).toLocaleString('en-IN')}/g</strong>
+            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              18KT Gold – <strong style={{ color: 'var(--ink)', fontSize: '1.08rem', marginLeft: 2 }}>₹{Number(currentRates.gold18k).toLocaleString('en-IN')}</strong>
             </span>
-            <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-              Silver <strong style={{ color: 'var(--silver-deep)', fontSize: '1.02rem', marginLeft: 4 }}>₹{Number(currentRates.silver).toLocaleString('en-IN')}/g</strong>
+            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              Silver – <strong style={{ color: 'var(--silver-deep)', fontSize: '1.08rem', marginLeft: 2 }}>₹{Number(currentRates.silver).toLocaleString('en-IN')}</strong>
             </span>
           </div>
         </div>

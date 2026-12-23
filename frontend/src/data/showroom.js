@@ -55,9 +55,9 @@ export const SHOWROOM = {
     },
   ],
   defaultRates: {
-    gold24k: 7250,
-    gold22k: 6650,
-    silver: 90,
+    gold22k: 118100,
+    gold18k: 99100,
+    silver: 148000,
   },
 };
 

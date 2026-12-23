@@ -2,13 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
       content="Shri Navrang Jewellers — Heritage gold and silver jewellery showroom in Jhunjhunu, Rajasthan since 1921. BIS 916 hallmarked gold, 925 sterling silver & bridal collections."
     />
     <title>Shri Navrang Jewellers | Heritage Showroom Since 1921</title>
+
+    <!-- Preconnect & non-blocking font loading (only required weights) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Preload LCP hero image (Slide 1: Bridal Heritage) -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/images/opt/model-04-1280.webp"
+      imagesrcset="/images/opt/model-04-800.webp 800w, /images/opt/model-04-1280.webp 1280w, /images/opt/model-04-1600.webp 1600w"
+      imagesizes="(max-width: 600px) 96vw, 82vw"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -2,13 +2,14 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// Homepage hero campaign banners (8 total slides).
-// All 5 previous campaign banners + 3 actual model photoshoot photographs.
-// Replace any image file inside: frontend/public/images/hero/ (or hero/models/)
+// Homepage hero campaign slides (responsive WebP assets in /images/opt/).
+// Slide 1 (index 0) is preloaded in index.html for optimal LCP.
 export const HERO_BANNERS = [
   {
     id: 'model-04',
-    image: '/images/hero/models/model-04.jpg',
+    image: '/images/opt/model-04-1280.webp',
+    srcSet:
+      '/images/opt/model-04-800.webp 800w, /images/opt/model-04-1280.webp 1280w, /images/opt/model-04-1600.webp 1600w',
     objectPosition: '50% 42%',
     tagline: 'Royal bridal grace',
     title: 'Bridal Heritage',
@@ -18,7 +19,9 @@ export const HERO_BANNERS = [
   },
   {
     id: 'model-01',
-    image: '/images/hero/models/model-01.jpg',
+    image: '/images/opt/model-01-1280.webp',
+    srcSet:
+      '/images/opt/model-01-800.webp 800w, /images/opt/model-01-1280.webp 1280w, /images/opt/model-01-1600.webp 1600w',
     objectPosition: '50% 24%',
     tagline: 'Shri Navrang Jewellers',
     title: 'Festive Silver',
@@ -28,7 +31,9 @@ export const HERO_BANNERS = [
   },
   {
     id: 'model-02',
-    image: '/images/hero/models/model-02.jpg',
+    image: '/images/opt/model-02-1280.webp',
+    srcSet:
+      '/images/opt/model-02-800.webp 800w, /images/opt/model-02-1280.webp 1280w, /images/opt/model-02-1600.webp 1600w',
     objectPosition: '50% 42%',
     tagline: 'Crafted in Rajasthan',
     title: 'Statement Silver',
@@ -38,7 +43,9 @@ export const HERO_BANNERS = [
   },
   {
     id: 'model-03',
-    image: '/images/hero/models/model-03.jpg',
+    image: '/images/opt/model-03-1280.webp',
+    srcSet:
+      '/images/opt/model-03-800.webp 800w, /images/opt/model-03-1280.webp 1280w, /images/opt/model-03-1600.webp 1600w',
     objectPosition: '50% 32%',
     tagline: 'Timeless heritage',
     title: 'Signature Collection',
@@ -48,17 +55,38 @@ export const HERO_BANNERS = [
   },
 ];
 
+const HERO_SIZES = '(max-width: 600px) 96vw, 82vw';
+
 const HeroShowcase = () => {
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0, 1, HERO_BANNERS.length - 1]));
   const touchStartX = useRef(null);
   const count = HERO_BANNERS.length;
 
-  const goTo = useCallback(
+  const markNeighborsLoaded = useCallback(
     (index) => {
-      setActive(((index % count) + count) % count);
+      const prevIdx = (index - 1 + count) % count;
+      const nextIdx = (index + 1) % count;
+      setLoadedSlides((prev) => {
+        if (prev.has(index) && prev.has(prevIdx) && prev.has(nextIdx)) return prev;
+        const nextSet = new Set(prev);
+        nextSet.add(index);
+        nextSet.add(prevIdx);
+        nextSet.add(nextIdx);
+        return nextSet;
+      });
     },
     [count]
+  );
+
+  const goTo = useCallback(
+    (index) => {
+      const normalized = ((index % count) + count) % count;
+      setActive(normalized);
+      markNeighborsLoaded(normalized);
+    },
+    [count, markNeighborsLoaded]
   );
 
   const next = useCallback(() => goTo(active + 1), [active, goTo]);
@@ -67,10 +95,14 @@ const HeroShowcase = () => {
   useEffect(() => {
     if (isPaused) return undefined;
     const id = setInterval(() => {
-      setActive((prevIdx) => (prevIdx + 1) % count);
+      setActive((prevIdx) => {
+        const nextIdx = (prevIdx + 1) % count;
+        markNeighborsLoaded(nextIdx);
+        return nextIdx;
+      });
     }, 5500);
     return () => clearInterval(id);
-  }, [isPaused, count]);
+  }, [isPaused, count, markNeighborsLoaded]);
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -110,6 +142,8 @@ const HeroShowcase = () => {
           const offset = getOffset(idx);
           const isActive = offset === 0;
           const isVisible = Math.abs(offset) <= 1;
+          const isFirst = idx === 0;
+          const shouldRenderImg = isFirst || loadedSlides.has(idx);
 
           return (
             <div
@@ -126,14 +160,22 @@ const HeroShowcase = () => {
                 if (!isActive) goTo(idx);
               }}
             >
-              <img
-                src={banner.image}
-                alt={banner.title || banner.alt}
-                className="campaign-img"
-                style={{ objectPosition: banner.objectPosition || 'center center' }}
-                draggable="false"
-                decoding="async"
-              />
+              {shouldRenderImg && (
+                <img
+                  src={banner.image}
+                  srcSet={banner.srcSet}
+                  sizes={HERO_SIZES}
+                  alt={banner.title}
+                  className="campaign-img"
+                  style={{ objectPosition: banner.objectPosition || 'center center' }}
+                  width="1280"
+                  height="1920"
+                  loading={isFirst ? 'eager' : 'lazy'}
+                  fetchPriority={isFirst ? 'high' : 'low'}
+                  decoding={isFirst ? 'sync' : 'async'}
+                  draggable="false"
+                />
+              )}
               {banner.showOverlay !== false && (
                 <>
                   <div className="campaign-scrim" style={{ background: banner.scrim }} />

@@ -27,7 +27,7 @@ const Navbar = ({ rates }) => {
         <div className="container nav-inner">
           {/* Unchanged Official Logo */}
           <Link to="/" className="nav-brand" aria-label={SHOWROOM.name}>
-            <img src="/logo.png" alt={`${SHOWROOM.name} Logo`} className="nav-logo" />
+            <img src="/logo-opt.webp" alt={`${SHOWROOM.name} Logo`} className="nav-logo" width="48" height="48" decoding="async" />
             <div>
               <span className="nav-brand-name">{SHOWROOM.name}</span>
               <span className="nav-brand-tag">{SHOWROOM.tagline}</span>

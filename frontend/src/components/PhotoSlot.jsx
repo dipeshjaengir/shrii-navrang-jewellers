@@ -3,6 +3,8 @@ import { Camera, Gem } from 'lucide-react';
 
 const PhotoSlot = ({
   src,
+  srcSet,
+  sizes,
   alt,
   label = 'Jewellery Photo',
   hint = '',
@@ -24,8 +26,12 @@ const PhotoSlot = ({
       {src ? (
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={sizes}
           alt={alt || label}
           loading="lazy"
+          decoding="async"
+          fetchPriority="low"
           style={{ objectPosition }}
         />
       ) : (

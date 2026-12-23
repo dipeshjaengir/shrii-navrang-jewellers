@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -7,12 +7,14 @@ import Toast from './components/Toast';
 import { SHOWROOM } from './data/showroom';
 
 import Home from './pages/Home';
-import Collections from './pages/Collections';
-import PieceDetails from './pages/PieceDetails';
-import AboutUs from './pages/AboutUs';
-import ContactUs from './pages/ContactUs';
-import FAQ from './pages/FAQ';
-import PrivacyPolicy from './pages/PrivacyPolicy';
+
+// Code-split secondary routes so the initial homepage bundle stays minimal
+const Collections = lazy(() => import('./pages/Collections'));
+const PieceDetails = lazy(() => import('./pages/PieceDetails'));
+const AboutUs = lazy(() => import('./pages/AboutUs'));
+const ContactUs = lazy(() => import('./pages/ContactUs'));
+const FAQ = lazy(() => import('./pages/FAQ'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,19 +39,21 @@ function App() {
         <Navbar rates={rates} />
 
         <main style={{ flex: 1 }}>
-          <Routes>
-            <Route path="/" element={<Home rates={rates} />} />
-            <Route path="/collections" element={<Collections />} />
-            <Route path="/shop" element={<Collections />} />
-            <Route path="/piece/:id" element={<PieceDetails />} />
-            <Route path="/product/:id" element={<PieceDetails />} />
-            <Route path="/about" element={<AboutUs />} />
-            <Route path="/contact" element={<ContactUs onShowToast={showToast} />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <Suspense fallback={<div style={{ minHeight: '60vh', background: 'var(--surface-ivory)' }} />}>
+            <Routes>
+              <Route path="/" element={<Home rates={rates} />} />
+              <Route path="/collections" element={<Collections />} />
+              <Route path="/shop" element={<Collections />} />
+              <Route path="/piece/:id" element={<PieceDetails />} />
+              <Route path="/product/:id" element={<PieceDetails />} />
+              <Route path="/about" element={<AboutUs />} />
+              <Route path="/contact" element={<ContactUs onShowToast={showToast} />} />
+              <Route path="/faq" element={<FAQ />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </main>
 
         <Footer />

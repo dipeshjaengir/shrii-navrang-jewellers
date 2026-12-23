@@ -28,7 +28,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-              <img src="/logo.png" alt={SHOWROOM.name} style={{ height: 46, width: 'auto' }} />
+              <img src="/logo-opt.webp" alt={SHOWROOM.name} width="46" height="46" loading="lazy" decoding="async" style={{ height: 46, width: 'auto' }} />
               <div>
                 <h4 style={{ fontSize: '1.3rem', color: 'var(--ink)', lineHeight: 1.05 }}>
                   {SHOWROOM.name}

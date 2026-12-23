@@ -20,7 +20,9 @@ const FEATURED_COLLECTIONS = [
   {
     id: 'gold',
     title: 'Gold Jewellery',
-    image: '/images/hero/banner-gold-necklace.jpg',
+    image: '/images/opt/banner-gold-necklace-1100.webp',
+    srcSet: '/images/opt/banner-gold-necklace-640.webp 640w, /images/opt/banner-gold-necklace-1100.webp 1100w',
+    sizes: '(max-width: 860px) 94vw, 48vw',
     objectPosition: '68% center',
     tone: 'gold',
     to: '/collections?material=Gold',
@@ -29,7 +31,9 @@ const FEATURED_COLLECTIONS = [
   {
     id: 'bridal',
     title: 'Bridal Jewellery',
-    image: '/images/categories/featured-bridal.jpg',
+    image: '/images/opt/featured-bridal-1100.webp',
+    srcSet: '/images/opt/featured-bridal-640.webp 640w, /images/opt/featured-bridal-1100.webp 1100w',
+    sizes: '(max-width: 860px) 94vw, 46vw',
     objectPosition: 'center center',
     tone: 'blush',
     to: '/collections?category=Bridal%20Collection',
@@ -37,22 +41,26 @@ const FEATURED_COLLECTIONS = [
   {
     id: 'silver',
     title: 'Silver Jewellery',
-    image: '/images/hero/banner-silver.jpg',
+    image: '/images/opt/banner-silver-1100.webp',
+    srcSet: '/images/opt/banner-silver-640.webp 640w, /images/opt/banner-silver-1100.webp 1100w',
+    sizes: '(max-width: 860px) 94vw, 46vw',
     objectPosition: '68% center',
     tone: 'silver',
     to: '/collections?material=Silver',
   },
 ];
 
+const CAT_SIZES = '(max-width: 600px) 46vw, (max-width: 860px) 46vw, 24vw';
+
 const CATEGORY_TILES = [
-  { name: 'Gold Jewellery', image: '/images/hero/banner-gold-necklace.jpg', objectPosition: '70% center', tone: 'gold', to: '/collections?material=Gold' },
-  { name: 'Silver Jewellery', image: '/images/hero/banner-silver.jpg', objectPosition: '68% center', tone: 'silver', to: '/collections?material=Silver' },
-  { name: 'Bridal Jewellery', image: '/images/categories/cat-bridal.jpg', objectPosition: 'center center', tone: 'blush', to: '/collections?category=Bridal%20Collection' },
-  { name: 'Earrings', image: '/images/categories/cat-earrings.jpg', objectPosition: 'center center', tone: 'sage', to: '/collections?category=Earrings' },
-  { name: 'Necklaces', image: '/images/categories/cat-necklaces.jpg', objectPosition: 'center center', tone: 'lavender', to: '/collections?category=Necklaces' },
-  { name: 'Finger Rings', image: '/images/categories/cat-rings.jpg', objectPosition: 'center center', tone: 'gold', to: '/collections?category=Finger%20Rings' },
-  { name: 'Bangles', image: '/images/hero/banner-traditional-gold.jpg', objectPosition: '68% center', tone: 'sage', to: '/collections?category=Bangles' },
-  { name: 'Pendants', image: '/images/categories/cat-pendants.jpg', objectPosition: 'center center', tone: 'lavender', to: '/collections?category=Pendants' },
+  { name: 'Gold Jewellery', image: '/images/opt/banner-gold-necklace-640.webp', srcSet: '/images/opt/banner-gold-necklace-640.webp 640w, /images/opt/banner-gold-necklace-1100.webp 1100w', sizes: CAT_SIZES, objectPosition: '70% center', tone: 'gold', to: '/collections?material=Gold' },
+  { name: 'Silver Jewellery', image: '/images/opt/banner-silver-640.webp', srcSet: '/images/opt/banner-silver-640.webp 640w, /images/opt/banner-silver-1100.webp 1100w', sizes: CAT_SIZES, objectPosition: '68% center', tone: 'silver', to: '/collections?material=Silver' },
+  { name: 'Bridal Jewellery', image: '/images/opt/cat-bridal-480.webp', srcSet: '/images/opt/cat-bridal-480.webp 480w, /images/opt/cat-bridal-760.webp 760w', sizes: CAT_SIZES, objectPosition: 'center center', tone: 'blush', to: '/collections?category=Bridal%20Collection' },
+  { name: 'Earrings', image: '/images/opt/cat-earrings-480.webp', srcSet: '/images/opt/cat-earrings-480.webp 480w, /images/opt/cat-earrings-760.webp 760w', sizes: CAT_SIZES, objectPosition: 'center center', tone: 'sage', to: '/collections?category=Earrings' },
+  { name: 'Necklaces', image: '/images/opt/cat-necklaces-480.webp', srcSet: '/images/opt/cat-necklaces-480.webp 480w, /images/opt/cat-necklaces-760.webp 760w', sizes: CAT_SIZES, objectPosition: 'center center', tone: 'lavender', to: '/collections?category=Necklaces' },
+  { name: 'Finger Rings', image: '/images/opt/cat-rings-480.webp', srcSet: '/images/opt/cat-rings-480.webp 480w, /images/opt/cat-rings-760.webp 760w', sizes: CAT_SIZES, objectPosition: 'center center', tone: 'gold', to: '/collections?category=Finger%20Rings' },
+  { name: 'Bangles', image: '/images/opt/banner-traditional-gold-640.webp', srcSet: '/images/opt/banner-traditional-gold-640.webp 640w, /images/opt/banner-traditional-gold-1100.webp 1100w', sizes: CAT_SIZES, objectPosition: '68% center', tone: 'sage', to: '/collections?category=Bangles' },
+  { name: 'Pendants', image: '/images/opt/cat-pendants-480.webp', srcSet: '/images/opt/cat-pendants-480.webp 480w, /images/opt/cat-pendants-760.webp 760w', sizes: CAT_SIZES, objectPosition: 'center center', tone: 'lavender', to: '/collections?category=Pendants' },
 ];
 
 const WHY_CHOOSE_US = [
@@ -130,6 +138,8 @@ const Home = ({ rates }) => {
               >
                 <PhotoSlot
                   src={item.image}
+                  srcSet={item.srcSet}
+                  sizes={item.sizes}
                   alt={item.title}
                   label={item.title}
                   tone={item.tone}
@@ -159,6 +169,8 @@ const Home = ({ rates }) => {
               <Link key={cat.name} to={cat.to} className="category-tile">
                 <PhotoSlot
                   src={cat.image}
+                  srcSet={cat.srcSet}
+                  sizes={cat.sizes}
                   alt={cat.name}
                   label={cat.name}
                   tone={cat.tone}

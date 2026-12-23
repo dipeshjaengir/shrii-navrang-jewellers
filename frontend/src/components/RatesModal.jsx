@@ -35,8 +35,11 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
         </button>
 
         <img
-          src="/logo.png"
+          src="/logo-opt.webp"
           alt={SHOWROOM.name}
+          width="56"
+          height="56"
+          decoding="async"
           style={{ height: 56, width: 'auto', margin: '0 auto 12px' }}
         />
 

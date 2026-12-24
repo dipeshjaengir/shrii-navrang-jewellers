@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Clock, ShieldCheck, MessageCircle, ArrowUpRight } from 'lucide-react';
-import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
+import { ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { SHOWROOM } from '../data/showroom';
 
 const Footer = () => {
   return (
@@ -85,71 +85,6 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Owners */}
-          <div>
-            <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
-              Direct Contact
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              {SHOWROOM.owners.map((owner) => (
-                <div key={owner.phoneRaw}>
-                  <div style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '0.82rem' }}>{owner.name}</div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 4 }}>
-                    <a href={`tel:${owner.phoneRaw}`} style={{ color: 'var(--gold-deep)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.78rem' }}>
-                      <Phone size={13} /> {owner.phoneDisplay}
-                    </a>
-                    <a
-                      href={getWhatsAppUrl(owner.whatsappRaw)}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{ color: 'var(--whatsapp-dark)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.74rem' }}
-                    >
-                      <MessageCircle size={13} /> WhatsApp
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Location */}
-          <div>
-            <h4 style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: 16 }}>
-              Visit Showroom
-            </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 14 }}>
-              {SHOWROOM.branches.map((branch) => (
-                <div key={branch.name} style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.8rem' }}>
-                  <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start' }}>
-                    <MapPin size={16} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span>
-                      <strong style={{ display: 'block', color: 'var(--ink)', fontSize: '0.78rem' }}>{branch.name}</strong>
-                      {branch.address}
-                    </span>
-                  </div>
-                  <div style={{ paddingLeft: 25 }}>
-                    <a
-                      href={branch.mapsUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-silver btn-sm"
-                    >
-                      View on Google Maps
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: 9, alignItems: 'flex-start', fontSize: '0.8rem' }}>
-              <Clock size={15} color="var(--gold-deep)" style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>
-                {SHOWROOM.hours.days}: {SHOWROOM.hours.time}
-                <br />
-                ({SHOWROOM.hours.closedNote})
-              </span>
-            </div>
           </div>
         </div>
 

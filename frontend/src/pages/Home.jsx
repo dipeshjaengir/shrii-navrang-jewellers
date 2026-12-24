@@ -70,8 +70,9 @@ const WHY_CHOOSE_US = [
   { icon: HeartHandshake, title: 'Direct Guidance', text: 'Personal family assistance.', bg: 'var(--surface-lavender)', color: 'var(--lavender-ink)' },
 ];
 
-const Home = ({ rates }) => {
-  const currentRates = rates || SHOWROOM.defaultRates;
+const Home = ({ rates, ratesStatus }) => {
+  const formatRate = (value) =>
+    typeof value === 'number' ? `₹${value.toLocaleString('en-IN')}` : '—';
 
   return (
     <div>
@@ -105,17 +106,30 @@ const Home = ({ rates }) => {
             <Coins size={15} /> Today&apos;s Rates
           </span>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'center' }}>
-            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
-              22KT Gold – <strong style={{ color: 'var(--ink)', fontSize: '1.08rem', marginLeft: 2 }}>₹{Number(currentRates.gold22k).toLocaleString('en-IN')}</strong>
+          {rates ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'center' }}>
+              <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                22KT Gold – <strong style={{ color: 'var(--ink)', fontSize: '1.08rem', marginLeft: 2 }}>{formatRate(rates.gold22k)}</strong>
+              </span>
+              <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                18KT Gold – <strong style={{ color: 'var(--ink)', fontSize: '1.08rem', marginLeft: 2 }}>{formatRate(rates.gold18k)}</strong>
+              </span>
+              <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                Silver – <strong style={{ color: 'var(--silver-deep)', fontSize: '1.08rem', marginLeft: 2 }}>{formatRate(rates.silver)}</strong>
+              </span>
+              {ratesStatus === 'unavailable' && (
+                <span style={{ fontSize: '0.72rem', color: 'var(--ink-soft)' }}>
+                  (Showing last saved rates)
+                </span>
+              )}
+            </div>
+          ) : (
+            <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+              {ratesStatus === 'loading'
+                ? 'Loading live showroom rates...'
+                : 'Live rates temporarily unavailable — please enquire on WhatsApp.'}
             </span>
-            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
-              18KT Gold – <strong style={{ color: 'var(--ink)', fontSize: '1.08rem', marginLeft: 2 }}>₹{Number(currentRates.gold18k).toLocaleString('en-IN')}</strong>
-            </span>
-            <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
-              Silver – <strong style={{ color: 'var(--silver-deep)', fontSize: '1.08rem', marginLeft: 2 }}>₹{Number(currentRates.silver).toLocaleString('en-IN')}</strong>
-            </span>
-          </div>
+          )}
         </div>
       </section>
 

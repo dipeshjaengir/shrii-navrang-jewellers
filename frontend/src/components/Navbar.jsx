@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { to: '/contact', label: 'Contact Us' },
 ];
 
-const Navbar = ({ rates }) => {
+const Navbar = ({ rates, ratesStatus }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [ratesOpen, setRatesOpen] = useState(false);
   const location = useLocation();
@@ -90,7 +90,7 @@ const Navbar = ({ rates }) => {
         )}
       </header>
 
-      <RatesModal isOpen={ratesOpen} onClose={() => setRatesOpen(false)} rates={rates} />
+      <RatesModal isOpen={ratesOpen} onClose={() => setRatesOpen(false)} rates={rates} ratesStatus={ratesStatus} />
     </>
   );
 };

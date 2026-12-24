@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, MessageCircle, Coins } from 'lucide-react';
 import { SHOWROOM, getWhatsAppUrl } from '../data/showroom';
 
-const RatesModal = ({ isOpen, onClose, rates }) => {
+const RatesModal = ({ isOpen, onClose, rates, ratesStatus }) => {
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKey = (e) => {
@@ -19,7 +19,19 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
 
   if (!isOpen) return null;
 
-  const currentRates = rates || SHOWROOM.defaultRates;
+  const formatRate = (value) =>
+    typeof value === 'number' ? `₹${value.toLocaleString('en-IN')}` : '—';
+
+  const lastUpdatedText = rates?.updatedAt
+    ? new Date(rates.updatedAt).toLocaleString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      })
+    : null;
 
   return createPortal(
     <div
@@ -52,33 +64,58 @@ const RatesModal = ({ isOpen, onClose, rates }) => {
           {SHOWROOM.shortAddress} • Est. {SHOWROOM.established}
         </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 18 }}>
-          {[
-            { label: '22KT Gold', value: `₹${Number(currentRates.gold22k).toLocaleString('en-IN')}`, bg: 'var(--gold-tint)', border: 'var(--gold-line)' },
-            { label: '18KT Gold', value: `₹${Number(currentRates.gold18k).toLocaleString('en-IN')}`, bg: 'var(--surface-blush)', border: 'rgba(156,86,107,0.2)' },
-            { label: 'Silver', value: `₹${Number(currentRates.silver).toLocaleString('en-IN')}`, bg: 'var(--surface-silver)', border: 'var(--silver-line)' },
-          ].map((row) => (
-            <div
-              key={row.label}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '13px 16px',
-                background: row.bg,
-                border: `1px solid ${row.border}`,
-                borderRadius: 12,
-              }}
-            >
-              <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink)' }}>
-                {row.label}
-              </span>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 700, color: 'var(--ink)' }}>
-                {row.value}
-              </span>
-            </div>
-          ))}
-        </div>
+        {rates ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
+            {[
+              { label: '22KT Gold', value: formatRate(rates.gold22k), bg: 'var(--gold-tint)', border: 'var(--gold-line)' },
+              { label: '18KT Gold', value: formatRate(rates.gold18k), bg: 'var(--surface-blush)', border: 'rgba(156,86,107,0.2)' },
+              { label: 'Silver', value: formatRate(rates.silver), bg: 'var(--surface-silver)', border: 'var(--silver-line)' },
+            ].map((row) => (
+              <div
+                key={row.label}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  padding: '13px 16px',
+                  background: row.bg,
+                  border: `1px solid ${row.border}`,
+                  borderRadius: 12,
+                }}
+              >
+                <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--ink)' }}>
+                  {row.label}
+                </span>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 700, color: 'var(--ink)' }}>
+                  {row.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div
+            style={{
+              padding: '22px 16px',
+              background: 'var(--surface-cream)',
+              border: '1px solid var(--border-subtle)',
+              borderRadius: 12,
+              fontSize: '0.82rem',
+              color: 'var(--ink-muted)',
+              marginBottom: 18,
+            }}
+          >
+            {ratesStatus === 'loading'
+              ? 'Loading live showroom rates...'
+              : 'Live rates are temporarily unavailable. Please confirm on WhatsApp.'}
+          </div>
+        )}
+
+        {lastUpdatedText && (
+          <p style={{ fontSize: '0.68rem', color: 'var(--ink-soft)', marginBottom: 6 }}>
+            Updated {lastUpdatedText}
+            {ratesStatus === 'unavailable' ? ' (last saved rates)' : ''}
+          </p>
+        )}
 
         <p style={{ fontSize: '0.7rem', color: 'var(--ink-soft)', marginBottom: 20 }}>
           Excludes making charges &amp; GST. Confirm live counter rate below.

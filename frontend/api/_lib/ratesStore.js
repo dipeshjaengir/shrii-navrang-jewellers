@@ -1,4 +1,4 @@
-import { put, list } from '@vercel/blob';
+import { put, get } from '@vercel/blob';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -16,8 +16,8 @@ export function cleanEnv(value) {
   return (value || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
 }
 
-function hasBlobToken() {
-  return Boolean(cleanEnv(process.env.BLOB_READ_WRITE_TOKEN));
+function getBlobToken() {
+  return cleanEnv(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 function isProductionRuntime() {
@@ -49,30 +49,38 @@ async function writeLocalRates(rates) {
   return rates;
 }
 
-export async function fetchRates() {
-  if (hasBlobToken()) {
-    const token = cleanEnv(process.env.BLOB_READ_WRITE_TOKEN);
-    const { blobs } = await list({ prefix: BLOB_KEY, limit: 1, token });
-    const match = blobs.find((b) => b.pathname === BLOB_KEY);
+async function writePrivateBlob(payload, token) {
+  await put(BLOB_KEY, JSON.stringify(payload), {
+    access: 'private',
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: 'application/json',
+    cacheControlMaxAge: 0,
+    token,
+  });
+}
 
-    if (!match) {
+export async function fetchRates() {
+  const token = getBlobToken();
+  if (token) {
+    const result = await get(BLOB_KEY, {
+      access: 'private',
+      useCache: false,
+      token,
+    });
+
+    // Seed once only when the private blob does not yet exist
+    if (!result) {
       const seeded = { ...INITIAL_RATES, updatedAt: new Date().toISOString() };
-      await put(BLOB_KEY, JSON.stringify(seeded), {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json',
-        cacheControlMaxAge: 0,
-        token,
-      });
+      await writePrivateBlob(seeded, token);
       return seeded;
     }
 
-    const res = await fetch(`${match.url}?t=${Date.now()}`, { cache: 'no-store' });
-    if (!res.ok) {
-      throw new Error(`Failed to fetch rates from Vercel Blob (${res.status}).`);
+    if (result.statusCode !== 200 || !result.stream) {
+      throw new Error(`Unexpected Vercel Blob get() status: ${result.statusCode}`);
     }
-    const data = await res.json();
+
+    const data = await new Response(result.stream).json();
     return {
       gold22k: Number(data.gold22k),
       gold18k: Number(data.gold18k),
@@ -96,16 +104,9 @@ export async function saveRates({ gold22k, gold18k, silver }) {
     updatedAt: new Date().toISOString(),
   };
 
-  if (hasBlobToken()) {
-    const token = cleanEnv(process.env.BLOB_READ_WRITE_TOKEN);
-    await put(BLOB_KEY, JSON.stringify(payload), {
-      access: 'public',
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      contentType: 'application/json',
-      cacheControlMaxAge: 0,
-      token,
-    });
+  const token = getBlobToken();
+  if (token) {
+    await writePrivateBlob(payload, token);
     return payload;
   }
 

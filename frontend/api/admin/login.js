@@ -11,6 +11,10 @@ import {
   readJsonBody,
 } from '../_lib/auth.js';
 
+function cleanEnv(value) {
+  return (value || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -19,12 +23,29 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
-  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-  const adminPasswordHash = (process.env.ADMIN_PASSWORD_HASH || '').trim();
+  const adminEmail = cleanEnv(process.env.ADMIN_EMAIL).toLowerCase();
+  const adminPasswordHash = cleanEnv(process.env.ADMIN_PASSWORD_HASH);
+  const sessionSecret = cleanEnv(process.env.SESSION_SECRET);
+  const databaseUrl = cleanEnv(process.env.DATABASE_URL || process.env.POSTGRES_URL);
 
-  if (!adminEmail || !adminPasswordHash) {
-    console.error('Admin credentials environment variables are not configured.');
-    return res.status(500).json({ error: 'Server authentication is not configured.' });
+  const missing = [];
+  if (!adminEmail) missing.push('ADMIN_EMAIL');
+  if (!adminPasswordHash) missing.push('ADMIN_PASSWORD_HASH');
+  if (!sessionSecret || sessionSecret.length < 16) missing.push('SESSION_SECRET');
+  if (!databaseUrl) missing.push('DATABASE_URL');
+
+  if (missing.length > 0) {
+    console.error('Missing or invalid server environment variables:', missing.join(', '));
+    return res.status(500).json({
+      error: `Server authentication is not configured. Missing: ${missing.join(', ')}.`,
+    });
+  }
+
+  if (!/^\$2[aby]\$\d{2}\$.{53}$/.test(adminPasswordHash)) {
+    console.error('ADMIN_PASSWORD_HASH is not a valid 60-character bcrypt hash (check if $ characters were stripped or escaped).');
+    return res.status(500).json({
+      error: 'Server authentication is not configured. ADMIN_PASSWORD_HASH format is invalid.',
+    });
   }
 
   const ip = getClientIp(req);

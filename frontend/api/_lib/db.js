@@ -9,7 +9,10 @@ const INITIAL_RATES = {
 let schemaPromise = null;
 
 export function getSql() {
-  const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  const databaseUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '')
+    .trim()
+    .replace(/^(['"])(.*)\1$/, '$2')
+    .trim();
   if (!databaseUrl) {
     throw new Error('DATABASE_URL environment variable is not configured.');
   }

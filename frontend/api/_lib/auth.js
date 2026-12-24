@@ -3,8 +3,12 @@ import crypto from 'crypto';
 export const SESSION_COOKIE_NAME = 'snj_admin_session';
 export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 hours
 
+function cleanEnv(value) {
+  return (value || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+}
+
 function getSessionSecret() {
-  const secret = process.env.SESSION_SECRET;
+  const secret = cleanEnv(process.env.SESSION_SECRET);
   if (!secret || secret.length < 16) {
     throw new Error('SESSION_SECRET environment variable must be set (minimum 16 characters).');
   }
@@ -68,7 +72,7 @@ export function verifySessionToken(token) {
     if (!payload.sub || payload.role !== 'admin' || typeof payload.exp !== 'number' || payload.exp <= now) {
       return null;
     }
-    const configuredEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+    const configuredEmail = cleanEnv(process.env.ADMIN_EMAIL).toLowerCase();
     if (!configuredEmail || payload.sub.toLowerCase() !== configuredEmail) {
       return null;
     }

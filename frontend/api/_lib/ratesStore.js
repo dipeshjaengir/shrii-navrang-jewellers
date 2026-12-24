@@ -6,9 +6,9 @@ const BLOB_KEY = 'showroom-rates.json';
 const LOCAL_FILE = path.resolve(process.cwd(), '.local-data', BLOB_KEY);
 
 const INITIAL_RATES = {
-  gold22k: 118100,
-  gold18k: 99100,
-  silver: 148000,
+  gold22k: 120000,
+  gold18k: 100600,
+  silver: 152500,
   updatedAt: null,
 };
 

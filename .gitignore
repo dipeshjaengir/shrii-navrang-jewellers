@@ -17,3 +17,5 @@ backend/data/*.json
 git-portable/
 frontend/public/logo_temp.png
 backend/data_test/
+
+.local-data/

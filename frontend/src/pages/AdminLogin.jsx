@@ -11,12 +11,17 @@ const AdminLogin = ({ onShowToast }) => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  // Redirect immediately if already authenticated
+  // Redirect immediately only if a valid JSON authenticated session exists
   useEffect(() => {
     let active = true;
-    fetch('/api/admin/me', { credentials: 'include' })
-      .then((res) => {
-        if (active && res.ok) navigate('/admin/dashboard', { replace: true });
+    fetch('/api/admin/me', { credentials: 'include', cache: 'no-store' })
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!active || !res.ok || !contentType.includes('application/json')) return;
+        const data = await res.json().catch(() => null);
+        if (active && data?.authenticated === true) {
+          navigate('/admin/dashboard', { replace: true });
+        }
       })
       .catch(() => {});
     return () => {

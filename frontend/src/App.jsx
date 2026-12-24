@@ -5,6 +5,8 @@ import Footer from './components/Footer';
 import ContactDock from './components/ContactDock';
 import Toast from './components/Toast';
 
+// Eagerly import AdminLogin so /admin renders immediately with ZERO flash
+import AdminLogin from './pages/AdminLogin';
 import Home from './pages/Home';
 
 // Code-split secondary routes so the initial homepage bundle stays minimal
@@ -14,8 +16,8 @@ const AboutUs = lazy(() => import('./pages/AboutUs'));
 const ContactUs = lazy(() => import('./pages/ContactUs'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
-const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AdminSetup = lazy(() => import('./pages/AdminSetup'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -55,16 +57,50 @@ function AppShell() {
   }, []);
 
   useEffect(() => {
-    loadLiveRates();
-  }, [loadLiveRates]);
+    if (!isAdminRoute) {
+      loadLiveRates();
+    }
+  }, [isAdminRoute, loadLiveRates]);
 
   const showToast = (message, type = 'success') => {
     setToast({ message, type });
   };
 
+  // Dedicated admin shell: never renders public Navbar, Footer, ContactDock, or homepage
+  if (isAdminRoute) {
+    return (
+      <div style={{ minHeight: '100vh', background: 'var(--surface-ivory)' }}>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: 'var(--surface-ivory)' }} />}>
+          <Routes>
+            <Route path="/admin" element={<AdminLogin onShowToast={showToast} />} />
+            <Route path="/admin/login" element={<AdminLogin onShowToast={showToast} />} />
+            <Route path="/admin/setup" element={<AdminSetup onShowToast={showToast} />} />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <AdminDashboard
+                  onShowToast={showToast}
+                  onRatesUpdated={(updated) => {
+                    setRates(updated);
+                    setRatesStatus('live');
+                  }}
+                />
+              }
+            />
+            <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
+          </Routes>
+        </Suspense>
+
+        {toast && (
+          <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
+        )}
+      </div>
+    );
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      {!isAdminRoute && <Navbar rates={rates} ratesStatus={ratesStatus} />}
+      <Navbar rates={rates} ratesStatus={ratesStatus} />
 
       <main style={{ flex: 1 }}>
         <Suspense fallback={<div style={{ minHeight: '60vh', background: 'var(--surface-ivory)' }} />}>
@@ -79,30 +115,13 @@ function AppShell() {
             <Route path="/faq" element={<FAQ />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-
-            {/* Admin Panel */}
-            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
-            <Route path="/admin/login" element={<AdminLogin onShowToast={showToast} />} />
-            <Route
-              path="/admin/dashboard"
-              element={
-                <AdminDashboard
-                  onShowToast={showToast}
-                  onRatesUpdated={(updated) => {
-                    setRates(updated);
-                    setRatesStatus('live');
-                  }}
-                />
-              }
-            />
-
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </main>
 
-      {!isAdminRoute && <Footer />}
-      {!isAdminRoute && <ContactDock />}
+      <Footer />
+      <ContactDock />
 
       {toast && (
         <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />

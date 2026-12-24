@@ -57,20 +57,25 @@ const AdminDashboard = ({ onShowToast, onRatesUpdated }) => {
     setLoading(true);
     setError('');
     try {
-      const meRes = await fetch('/api/admin/me', { credentials: 'include' });
-      if (meRes.status === 401) {
-        navigate('/admin/login', { replace: true });
+      const meRes = await fetch('/api/admin/me', { credentials: 'include', cache: 'no-store' });
+      const meContentType = meRes.headers.get('content-type') || '';
+      if (meRes.status === 401 || !meContentType.includes('application/json')) {
+        navigate('/admin', { replace: true });
         return;
       }
       if (!meRes.ok) {
         throw new Error('Could not verify admin session.');
       }
       const meData = await meRes.json();
+      if (!meData?.authenticated) {
+        navigate('/admin', { replace: true });
+        return;
+      }
       setAdminEmail(meData.email || '');
 
       const ratesRes = await fetch('/api/admin/rates', { credentials: 'include' });
       if (ratesRes.status === 401) {
-        navigate('/admin/login', { replace: true });
+        navigate('/admin', { replace: true });
         return;
       }
       if (!ratesRes.ok) {
@@ -135,7 +140,7 @@ const AdminDashboard = ({ onShowToast, onRatesUpdated }) => {
 
       if (res.status === 401) {
         onShowToast?.('Your session expired. Please sign in again.', 'error');
-        navigate('/admin/login', { replace: true });
+        navigate('/admin', { replace: true });
         return;
       }
 
@@ -178,7 +183,7 @@ const AdminDashboard = ({ onShowToast, onRatesUpdated }) => {
       // Proceed to login screen regardless
     }
     onShowToast?.('Signed out.', 'success');
-    navigate('/admin/login', { replace: true });
+    navigate('/admin', { replace: true });
   };
 
   return (

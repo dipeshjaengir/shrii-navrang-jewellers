@@ -1,4 +1,4 @@
-import { fetchRates, updateRates } from '../_lib/db.js';
+import { fetchRates, saveRates } from '../_lib/ratesStore.js';
 import { requireAdmin, readJsonBody } from '../_lib/auth.js';
 
 function parsePositiveRate(value) {
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       return res.status(200).json(rates);
     } catch (err) {
       console.error('Admin GET rates error:', err);
-      return res.status(500).json({ error: 'Failed to load rates from database.' });
+      return res.status(500).json({ error: 'Failed to load rates.' });
     }
   }
 
@@ -47,19 +47,14 @@ export default async function handler(req, res) {
     }
 
     try {
-      const updated = await updateRates({
-        gold22k,
-        gold18k,
-        silver,
-        updatedBy: session.sub,
-      });
+      const updated = await saveRates({ gold22k, gold18k, silver });
       return res.status(200).json({
         message: 'Rates updated successfully.',
         ...updated,
       });
     } catch (err) {
       console.error('Admin UPDATE rates error:', err);
-      return res.status(500).json({ error: 'Failed to save rates to database.' });
+      return res.status(500).json({ error: 'Failed to save rates.' });
     }
   }
 
